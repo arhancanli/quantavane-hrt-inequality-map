@@ -7,6 +7,7 @@ five_parties_lp.py                 Theorem 3 again by linear programming, both a
 families_explicit.py               Theorem 4: explicit sums of conditional mutual informations against the definitions; standard library only; some seconds
 families_lp.py                     Theorem 4 for small members by linear programming (uses the functions of five_parties_lp.py); some seconds
 entropy_vector.py                  Theorem 5: strong subadditivity and monogamy of two vectors, the algebra of part (a), superbalance; standard library only
+cyclic_larger_regions.py           Section 12: identities for the cyclic inequalities, two functions, nested surfaces, with controls; integers; standard library only; some seconds
 six_parties_criterion.py LIST      Section 9: criterion of Theorem 2 in closed form, integers; below 1 GB of memory
 six_parties_vectors.py LIST        Section 9: explicit violating vectors, the same rows; below 1 GB of memory, about ten seconds
 analysis_checks.py                 Section 10: kernel, area density, constants, Fourier transform, interlaced position; floating point; some seconds

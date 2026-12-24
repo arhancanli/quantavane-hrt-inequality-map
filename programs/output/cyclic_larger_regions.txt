@@ -1,0 +1,13 @@
+(a) moving a piece: Q - Q' = sum c_J I(l:J), 180 cases | ok
+(b) purifier in m pieces, m = 3, ..., 13: identity [True, True, True, True, True, True] | ok
+    control, one condition shortened: identity [False, False, False, False, False, False] | ok
+(c) one party in pieces: both forms, mirror image, defect of MMI, purity | ok
+    pairs of regions in none of the four zones of A_1: [(2, 5)] (0 = O) | ok
+    control, piece given to A_3 instead of A_2: identity False | ok
+(d) first function: least SSA or MMI term 0, Q = -1, S(O) = 1 | ok
+    second function: least SSA or MMI term 0, Q = -2, S(O) = 2, I(A3:A1A5O) = 0, I(A5:A2A3O) = 0 | ok
+    control, S(A2A3) lowered by one: least SSA or MMI term -1 | ok
+(e) nested surfaces: expansion of d(a,b), 4 to 9 points | ok
+    inequalities 4 to 8 on random nested data: 0 negative values | ok
+    control, data without the inequalities: 310 negative values | ok
+RESULT ALL CHECKS PASSED
