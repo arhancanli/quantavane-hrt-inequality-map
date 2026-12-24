@@ -34,6 +34,8 @@ jobs:
         run: ./run_and_check.sh python3 entropy_vector.py
       - name: Larger regions, Section 12
         run: ./run_and_check.sh python3 cyclic_larger_regions.py
+      - name: Balanced nets, Section 14
+        run: ./run_and_check.sh python3 balanced_nets.py
   six-parties:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

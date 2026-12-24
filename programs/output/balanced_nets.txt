@@ -1,0 +1,10 @@
+ok     wedges, m = 3, 5, ..., 41: (B1) on all segments and arcs, (B2) at the centre and at all vertices on the circle
+ok     no region R_i of the smaller side equals a region X_j or its complement
+ok     sum of the coefficients -1, the weight of the Euler numbers in the curvature form
+ok     9 inequalities of certificates.json: (B1) for all pairs of parties
+ok     the same: (B2) at every vertex of three parties
+ok     control: MMI has (B1), and (B2) at vertices of three parties, but not at a point where A, B, C, O meet
+ok     control: strong subadditivity violates (B1) between A and B
+ok     control: five wedges with a sector of O at the centre violate (B2)
+ok     control: one changed coefficient is seen
+RESULT ALL CHECKS PASSED
