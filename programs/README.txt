@@ -8,6 +8,8 @@ families_explicit.py               Theorem 4: explicit sums of conditional mutua
 families_lp.py                     Theorem 4 for small members by linear programming (uses the functions of five_parties_lp.py); some seconds
 entropy_vector.py                  Theorem 5: strong subadditivity and monogamy of two vectors, the algebra of part (a), superbalance; standard library only
 cyclic_larger_regions.py           Section 12: identities for the cyclic inequalities, two functions, nested surfaces, with controls; integers; standard library only; some seconds
+equal_wedges.py [N]                Section 13: the Killing field of step 6 on random slices; extremal surfaces of equal wedges on two slices, Q against its bound, with controls;
+                                   floating point; N = layers of the mesh, default 14; about half a minute
 six_parties_criterion.py LIST      Section 9: criterion of Theorem 2 in closed form, integers; below 1 GB of memory
 six_parties_vectors.py LIST        Section 9: explicit violating vectors, the same rows; below 1 GB of memory, about ten seconds
 analysis_checks.py                 Section 10: kernel, area density, constants, Fourier transform, interlaced position; floating point; some seconds

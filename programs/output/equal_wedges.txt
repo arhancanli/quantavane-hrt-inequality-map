@@ -1,0 +1,23 @@
+ok      field Z: decomposition along the edge, 4000 random cases  largest error 3.3e-16
+ok      field Z: moved edge spacelike to the edge  least value 6.04e-02 of 1 - T'^2 - tau^2/n^2
+ok      field Z: slope 0.90 at m = 5 allowed  least value 0.0236
+ok      control: slope 0.97 at m = 5 breaks the inequality  least value -0.0091
+static half disc: G'(pi) = -0.73629 from the exact surface, -0.73630 from elements (cut at 0.01)
+ok      static G'(pi), elements against the exact surface  difference -1.4e-05
+   slope   m    E'(0+)     E'(s)      E(s)   Q = m E bound for Q
+    0.00   5    0.5277    0.5376   0.33353    1.6676      0.5858     (4 s)
+ok      slope 0.00, m = 5: Q >= area(R) - area(H) > 0
+ok      slope 0.00, m = 5: phi_- <= min(phi_+ - s, pi - phi_+)  least distance -2.2e-04 at 1115 nodes
+ok      control: the bound lowered by 0.02 is broken  least distance -3.7e-02
+ok      slope 0.00, m = 5: E(s) against the second program  0.33353 against 0.33333, 0.33344
+    0.00   9    0.5276    0.5305   0.18449    1.6604      0.8741     (5 s)
+ok      slope 0.00, m = 9: Q >= area(R) - area(H) > 0
+ok      slope 0.00, m = 9: phi_- <= min(phi_+ - s, pi - phi_+)  least distance -1.9e-04 at 1180 nodes
+ok      control: the bound lowered by 0.02 is broken  least distance -3.6e-02
+ok      slope 0.00, m = 9: E(s) against the second program  0.18449 against 0.18437, 0.18444
+    0.90   5    0.5604    0.5698   0.35401    1.7700      0.6055     (21 s)
+ok      slope 0.90, m = 5: Q >= area(R) - area(H) > 0
+ok      slope 0.90, m = 5: phi_- <= min(phi_+ - s, pi - phi_+)  least distance -1.4e-04 at 1115 nodes
+ok      control: the bound lowered by 0.02 is broken  least distance -3.5e-02
+ok      slope 0.90, m = 5: E(s) against the second program  0.35401 against 0.35396, 0.35374
+RESULT ALL CHECKS PASSED

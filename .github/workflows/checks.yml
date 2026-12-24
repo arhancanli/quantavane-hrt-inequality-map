@@ -59,6 +59,10 @@ jobs:
           python-version: '3.12'
       - run: python3 -m pip install --quiet numpy scipy
       - run: ./run_and_check.sh python3 analysis_checks.py
+      - name: Equal wedges, Section 13
+        run: |
+          ./run_and_check.sh python3 equal_wedges.py
+          ./run_and_check.sh python3 equal_wedges.py 20
       - name: Extremal surfaces in five bulk dimensions
         run: |
           ./run_and_check.sh python3 nonlinear_d5.py 144 40
