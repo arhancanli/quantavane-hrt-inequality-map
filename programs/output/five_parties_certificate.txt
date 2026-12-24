@@ -1,0 +1,23 @@
+number 3 sum of CMI 15
+number 4 sum of CMI 15
+number 5 Q_E 9
+number 5 sum of CMI 6
+number 6 sum of CMI 15
+number 7 sum of CMI 15
+number 8 Q_E 1
+number 8 sum of CMI 14
+pairs with Q_E, number 5 AB 
+pairs with Q_E, number 5 AC 
+pairs with Q_E, number 5 AD 
+pairs with Q_E, number 5 BE 
+pairs with Q_E, number 5 BO 
+pairs with Q_E, number 5 CE 
+pairs with Q_E, number 5 CO 
+pairs with Q_E, number 5 DE 
+pairs with Q_E, number 5 DO 
+pairs with Q_E, number 8 EO 
+projective 3 sum of CMI 15
+projective 4 sum of CMI 28
+projective 5 sum of CMI 45
+records 178 | controls: changed weight rejected True , wrong pair rejected True
+RESULT ALL CHECKS PASSED

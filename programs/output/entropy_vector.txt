@@ -1,0 +1,5 @@
+own vector : least SSA 0 , least MMI 0 | I(A:D|E), |BE, |CE, |BCE, I(B:C|E) = [1, 0, 0, 0, 0] | I(A:D), I(B:C) = 0 0
+H1 of 2608.25287 : least SSA 0 , least MMI 0 | I(A:D|E), |BE, |CE, |BCE, I(B:C|E) = [1, 0, 0, 0, 0] | I(A:D), I(B:C) = 0 0
+cluster vector gives L - L^2 for 300 random (l1,l2,l3): True
+W~ superbalanced for (4,4,4,1) and (1,1,0,1), W and Q_E not: [True, True, True, True]
+RESULT ALL CHECKS PASSED

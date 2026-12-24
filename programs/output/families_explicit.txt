@@ -1,0 +1,4 @@
+toric, m, n = 3..13: null reduction with six non-empty parties equals Q_E: True
+cyclic, m = 3..13, all pairs: explicit sums of CMI: True | number of CMI 1379
+projective, m = 2..9, all pairs: explicit tilings by CMI: True | number of squares 7524
+RESULT ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+number 1: orbit 15
+number 2: orbit 20, superbalanced, sums of CMI 15 of 15, equal to Q_E up to names: none
+number 3: orbit 45, superbalanced, sums of CMI 15 of 15, equal to Q_E up to names: none
+number 4: orbit 72, superbalanced, sums of CMI 15 of 15, equal to Q_E up to names: none
+number 5: orbit 10, superbalanced, sums of CMI 6 of 15, equal to Q_E up to names: AB AC AD BE BO CE CO DE DO
+number 6: orbit 60, superbalanced, sums of CMI 15 of 15, equal to Q_E up to names: none
+number 7: orbit 60, superbalanced, sums of CMI 15 of 15, equal to Q_E up to names: none
+number 8: orbit 90, superbalanced, sums of CMI 14 of 15, equal to Q_E up to names: EO
+sum of the orbit lengths 372 (372 in arXiv:1903.09148)
+RESULT ALL CHECKS PASSED

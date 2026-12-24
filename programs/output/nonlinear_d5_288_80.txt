@@ -1,0 +1,14 @@
+D=5 rings (centre, half width): [(0.16, 0.06), (0.34, 0.08), (1.2, 0.35), (2.2, 0.5)] mesh 288 80 unknowns 46240
+layout B,C inner pair, A,D outer pair : c4 mesh 2.290487e-07 kernel 2.297101e-07 | c2 mesh 1.75788e+00
+  eta=0 delta=0.1 4G Q_E=-2.29035676e-11  Q_E/delta^4=-2.290357e-07  -c4(mesh)=-2.290487e-07 ratio 0.99994  iterations 3
+  eta=0 delta=0.2 4G Q_E=-3.66394584e-10  Q_E/delta^4=-2.289966e-07  -c4(mesh)=-2.290487e-07 ratio 0.99977  iterations 3
+  eta=0 delta=0.3 4G Q_E=-1.85434549e-09  Q_E/delta^4=-2.289315e-07  -c4(mesh)=-2.290487e-07 ratio 0.99949  iterations 4
+  limit delta->0 from 0.1, 0.2: -2.290487e-07, difference to -c4(mesh) relative 9.7e-09
+  spacelike lenses: delta=0.2 eta=1.303e-09 4G Q_E=-2.747751e-10 (leading orders -2.748584e-10)
+layout alternating B,A,C,D : c4 mesh 7.092866e-08 kernel 7.099471e-08 | c2 mesh 3.48895e-03
+  eta=0 delta=0.1 4G Q_E=-6.95699574e-12  Q_E/delta^4=-6.956996e-08  -c4(mesh)=-7.092866e-08 ratio 0.98084  iterations 4
+  eta=0 delta=0.2 4G Q_E=-1.04810712e-10  Q_E/delta^4=-6.550670e-08  -c4(mesh)=-7.092866e-08 ratio 0.92356  iterations 5
+  eta=0 delta=0.3 4G Q_E=-4.76093373e-10  Q_E/delta^4=-5.877696e-08  -c4(mesh)=-7.092866e-08 ratio 0.82868  iterations 6
+  limit delta->0 from 0.1, 0.2: -7.092438e-08, difference to -c4(mesh) relative 6.0e-05
+  spacelike lenses: delta=0.2 eta=2.033e-07 4G Q_E=-7.643926e-11 (leading orders -8.511439e-11)
+RESULT ALL CHECKS PASSED

@@ -1,0 +1,11 @@
+toric (3,3) = number 5, (5,1) = number 4, projective m = 3 = number 7: [True, True, True]
+control: toric (3,1) and projective m = 2 are monogamy: [True, True]
+toric, m, n = 3..13, six non-empty parties: null reduction Q_E True ; the inequality itself is number 5 True
+cyclic m = 3: 4 parties, pairs tested 6, sums of CMI 6
+cyclic m = 5: 6 parties, pairs tested 15, sums of CMI 15
+cyclic m = 7: 8 parties, pairs tested 28, sums of CMI 28
+projective m = 2: 4 parties, pairs tested 4 (all up to symmetry), sums of CMI 4
+projective m = 3: 6 parties, pairs tested 7 (all up to symmetry), sums of CMI 7
+projective m = 4: 8 parties, pairs tested 10 (all up to symmetry), sums of CMI 10
+control: toric (3,3), pairs whose reduction is a sum of CMI: 6 of 15
+RESULT ALL CHECKS PASSED

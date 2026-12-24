@@ -1,0 +1,468 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz,booktabs}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\half}{\tfrac12}\newcommand{\Ac}{\mathcal A}\newcommand{\Hk}{H_\kappa}\newcommand{\Hn}{\mathbb H^n}
+\newcommand{\dd}{\mathrm d}\newcommand{\QE}{Q_E}\newcommand{\QS}{Q_7}\newcommand{\sg}{\sigma}\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\br}[2]{[#1\,#2]}\newcommand{\UU}{\mathsf U}\newcommand{\VV}{\mathsf V}\newcommand{\TT}{\mathsf T}\newcommand{\XX}{\mathsf X}\newcommand{\pot}[1]{\cdot10^{#1}}
+\newcommand{\Wt}{W'}\newcommand{\Cl}{\mathcal C}\newcommand{\El}{\mathcal E}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\dist}{dist}
+\providecommand{\texorpdfstring}[2]{#1}\emergencystretch=1.5em
+\title{\vspace{-14mm}Which static entropy inequalities fail\\for holographic entropies near a null plane?}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{\small Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The entropies of boundary regions in static holographic states obey strong subadditivity, monogamy of mutual information and infinitely many further linear inequalities. In a first paper we showed that one of these further inequalities fails in pure AdS$_4$ for the entropies of the Hubeny--Rangamani--Takayanagi (HRT) formula. Here we ask which ones fail by the same mechanism, and in which dimensions. The regions are thin lenses along the edge of a region $E$, displaced from a flat edge by a small distance $\delta$ along the two null directions. We prove that in pure AdS$_D$, for every $D\ge4$, such regions violate the five-party inequalities number 5 and number 8 in the list of Hern\'andez-Cuenca, and every toric inequality of Czech, Shuai, Wang and Zhang with both indices at least three. A simple algebraic criterion decides the sign of the term of order $\delta^4$. In the other direction, for every fixed choice of the lens functions and all sufficiently small $\delta$, the regions obey the five-party inequalities number 4, 6 and 7, all cyclic inequalities and all projective-plane inequalities, because every null reduction of these is a sum of conditional mutual informations. We prove strong subadditivity for these regions directly, and we prove that the entropies of separate thin lenses are exactly additive at leading order. We also give a family of superbalanced static inequalities with coefficients $l_1,l_2,l_3$, beyond strong subadditivity and monogamy, which all such regions obey if $1/l_1+1/l_2+1/l_3<1$ and some violate if this sum is larger than one. So it is not true that every such inequality is violated near a null plane. \emph{Whether the inequalities of the second kind hold for all HRT entropies in $D\ge4$ is open.} The statements hold at leading order in Newton's constant, and they concern one class of regions in the vacuum.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question, and what was known}\label{known}
+In a static holographic state the entropy of a boundary region is, to leading order in $G_N$, the area of a minimal surface divided by $4G_N$ \cite{RT}. These entropies obey strong subadditivity (SSA), monogamy of mutual information (MMI) \cite{HHM} and infinitely many further linear inequalities \cite{BNOSSW}. In a time-dependent configuration the area is that of an extremal surface \cite{HRT}. Do the inequalities still hold? The question is asked, for example, in the review of Grimaldi and Headrick \cite{GH}, in the open problems PC-38 (five regions) and PC-986 (equality of the static and the covariant entropy cone) of the public collection Physics Commons \cite{PC}, and by Mishra and Senthilkumar \cite{MS} for regions on arbitrary slices in the vacuum of AdS$_4$. SSA and MMI hold for HRT entropies in every dimension (Wall \cite{W}, under assumptions on energy, genericity and stability). In bulk dimension $D=3$ all inequalities with a contraction proof hold for simply connected bulks (Czech and Dong \cite{CD}).
+
+In \cite{C} it was shown that in pure AdS$_4$ the static inequality
+\begin{equation}\label{QE}\QE=I(A{:}D|BE)+I(A{:}D|CE)+I(B{:}C|E)-I(A{:}D|E)\ \ge0\end{equation}
+is violated by five regions near a null plane, where $E$ is close to a half-space and $A,B,C,D$ are thin lenses along its edge. The nearest earlier work is that of Bao and Ferko \cite{BF}; see \cite{C} for the relation. This answers the question for one inequality, for $D=4$ and for lenses in one cyclic order. The present paper asks which inequalities fail in this way, and extends the result to every $D\ge4$. Before \cite{C} the results in $D=3$, first-order results for regions on one light cone \cite{GHH} and a combinatorial property of the inequalities, the majorization test \cite{GHHS,CFWX}, had been read as evidence that all static inequalities hold for HRT entropies. Theorems~\ref{T1}, \ref{T3} and \ref{T4} show that in $D\ge4$ this is not so for infinitely many of them; the majorization test itself, a combinatorial statement about configurations on one light cone, is not affected.
+
+\textbf{What is due to others.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The \emph{null reduction} of an inequality, defined below, is due to Grimaldi, Headrick and Hubeny \cite{GHH}. Their Example 2 treats the cyclic five-party inequality, and their Example 3 shows that the null reduction of inequality number 8 is not a sum of conditional mutual informations. They also show that the null reduction is such a sum if a region is contained in no conditioning set of a tripartite form \cite[eq.~(5.10)]{GHH}.
+\item The toric and the projective-plane inequalities were found and proved by Czech, Shuai, Wang and Zhang \cite{CSWZ}. Czech, Liu and Yu \cite{CLY} proved that they are facets of the static entropy cone. The cyclic (dihedral) inequalities are older \cite{BNOSSW}. Hubeny and Liu \cite{HL} found tripartite forms for the two families. Together with \cite[eq.~(5.10)]{GHH} these forms give a part of Theorem~\ref{T4}(c), for some pairs of parties; we found no statement for all pairs.
+\item That $\QE\ge0$ and the family of Theorem~\ref{T5} do not follow from SSA and MMI can be read off a function of Bao and Ferko \cite[eq.~(4.20)]{BF}.
+\item In \cite[Section 11]{C} it was already noted, by computation, that all $15$ null reductions of the five-party inequalities 3, 4, 6 and 7 are sums of conditional mutual informations, with nine exceptions for number 5 and one for number 8. New here is that the nine exceptions of number 5 are all equal to $\QE$ up to names, that this gives violations of the full inequalities, and the statements for all $D$ and for the infinite families.
+\end{itemize}
+
+\textbf{What we searched.} We looked for earlier work that contains a violation in $D>4$, that sorts the known inequalities by their behaviour near a null plane, or that names a further inequality obeyed there, and found none. We searched the citation lists of the works above and word queries in INSPIRE, the titles of hep-th and gr-qc on arXiv for November and December 2026, DataCite (which contains Zenodo), OpenAlex, HAL, Hexagon, Physics Commons, and GitHub with branches, issues and pull requests of the repositories on this subject. Semantic Scholar refused our queries. OSF, viXra, ResearchGate and MathOverflow were not searched.
+
+\subsection{Definitions}\label{defs}
+Let $D\ge4$ and $n=D-2\ge2$. We use the Poincar\'e patch $\dd s^2=z^{-2}(\dd z^2+|\dd y|^2+\dd x^2-\dd t^2)$ of AdS$_D$ with $y\in\R^{n-1}$, and $u=t-x$, $v=t+x$. All parties together, with a purifier $O$, are in a pure state; $S(I)=S(I^c)$.
+
+\emph{Lens family.} For each party $P$ other than $E,O$ let $f_P\ge0$ and $g_P\ge0$ be smooth functions with compact support on $\R^{n-1}$, and let $u_*,v_*$ be smooth functions with compact support of any sign. All these supports are pairwise disjoint. For $\delta>0$ and $0<\eta\le1$ they define an arrangement of regions on one spacelike slice (Section~\ref{setting}): $E$ and $O$ are the two sides of an edge near $x=t=0$, and between them lies $P$ as a thin lens over the support of $f_P+g_P$. Where $f_P\ne0$ the lens is displaced almost along $v=0$ (``kind $f$''), and where $g_P\ne0$ almost along $u=0$ (``kind $g$''). The number $\delta$ is the size of the displacement, and $\eta$ measures the deviation from light-like. A \emph{lens family} is the set of these arrangements for fixed functions, with $\delta$ and $\eta$ as parameters.
+
+\emph{Violates, obeys.} Let $Q=\sum_Ic_IS(I)\ge0$ be an inequality. The family \emph{violates} $Q$ if there are $\delta_1,c>0$ such that $Q<0$ for $0<\delta<\delta_1$ and $0<\eta<c\,\delta^2$. The family \emph{obeys $Q$ at small displacement} if there is $\delta_1>0$ such that $Q\ge0$ for $0<\delta<\delta_1$ and all $0<\eta\le1$. The numbers $\delta_1$ and $c$ depend on the functions $f_P,g_P,u_*,v_*$. A statement that is uniform in the shape of the lenses is not proved here.
+
+\emph{Entropy.} $S$ is the least regulated area of an extremal surface divided by $4G_N$, in the class $\El(X)$ of Section~\ref{hrt} for a region that separates $E$ from $O$, and in the class $\Cl(L)$ of Section~\ref{additive} for a union $L$ of lenses. For $D=4$ and the regions of \cite{C} this agrees with the maximin form \cite[Proposition 10]{C}. For $D\ge5$ we make no statement about the maximin form.
+
+\emph{Null reduction.} The null reduction $q$ of $Q$ for the pair $(E,O)$ consists of the terms that separate $E$ from $O$ \cite{GHH}. Any two parties can take the roles of $E$ and $O$. For parties $P,R$ let $N(P,R)$ be the sum of the coefficients $c_I$ of the terms that separate $P$ from $R$. $Q$ is \emph{superbalanced} if $N(P,R)=0$ for every pair, purifier included. We write CMI for a conditional mutual information $I(P{:}R|K)$.
+
+\subsection{Results}
+For functions $f,g$ on $\R^{n-1}$ with disjoint supports put $\br fg=\iint f(y)\,g(y')\,|y-y'|^{-2n}\,\dd y\,\dd y'$.
+\begin{theorem}\label{T1} Let $D\ge4$. Let $B,C$ be lenses of kind $f$ and $A,D$ lenses of kind $g$, with functions $f_B,f_C,g_A,g_D\ne0$ and $u_*=v_*=0$. Then
+\begin{equation}\label{main}4G_N\QE=-c_4\,\delta^4+c_2\,\eta\,\delta^2+O(\delta^6+\eta\,\delta^4),\qquad c_2=C_n\bigl(\br{f_B}{f_C}+\br{g_A}{g_D}\bigr)>0,\end{equation}
+\begin{equation}\label{c4}c_4=\half\int z^{-n}\,(\nabla F_B\cdot\nabla F_C)(\nabla G_A\cdot\nabla G_D)\,\dd z\,\dd y,\end{equation}
+where capital letters denote the extensions of Section~\ref{one} and $C_n>0$ is given in \eqref{const}. One has $c_4>0$, so that the family violates $\QE$, in each of the following cases.
+
+(a) \emph{$B$ and $C$ close to each other.} If the integrals of $f_B$ and $f_C$ are fixed and their supports shrink to one point with mutual distance of order $r$, then $c_4=\half\Theta_n\,a_Aa_Db_Bb_C\ln(1/r)+O(1)$ with $a_A,a_D,b_B,b_C>0$ and
+\begin{equation}\label{Theta}\Theta_n=n(n-1)(n+1)^2c_n^2\,\pi^{\frac{n-1}2}\,\frac{\Gamma(\frac{3n+1}2)}{\Gamma(2n)}>0,\qquad c_n=\frac{\Gamma(n)}{\pi^{(n-1)/2}\,\Gamma(\frac{n+1}2)} .\end{equation}
+
+(b) \emph{Interlaced lenses.} The lenses are small and close to four distinct points $y_B,y_A,y_C,y_D$ of a line or a circle in $\R^{n-1}$, in this cyclic order.\end{theorem}
+The precise form of (a) is \eqref{cluster}. For $n=1$, that is $D=3$, the constant $\Theta_n$ would be zero, in agreement with \cite{CD}. For $D=4$ every point lies on the line, and (b) is contained in \cite[Theorem~2]{C}, which holds for every interlaced layout. For $D\ge5$ and four points that do not lie on a common circle or line we make no statement. With fixed slopes of the lenses, instead of fixed integrals, $c_4$ in (a) is of order $r^{2n}\ln(1/r)$.
+
+\begin{theorem}[criterion]\label{T2} Let $D\ge4$, and let $Q$ satisfy $N(E,O)=0$ and $N(P,E)=N(P,O)=0$ for all other parties $P$; for example, let $Q$ be superbalanced. Regard its null reduction $q$ as a linear functional on functions of the variables $x_P\in\{0,1\}$ (Section~\ref{setting}). Suppose that there are $a_P,b_P\ge0$ and real $a_0,b_0$ with
+\begin{align}&\text{(i)}\quad q(x_Px_R)=0\ \text{ whenever }P\ne R\text{ and }a_Pb_R\ne0,\label{i}\\
+&\text{(ii)}\quad q\Bigl[\bigl(a_0+\textstyle\sum_Pa_Px_P\bigr)^2\bigl(b_0+\sum_Pb_P(1-x_P)\bigr)^2\Bigr]>0.\label{ii}\end{align}
+Then there is a lens family that violates the null reduction of $Q$, and $Q$ itself. Parties without a lens are empty.\end{theorem}
+\begin{theorem}[five parties]\label{T3} Consider the five-party inequalities in \cite[Table~1]{HC}. Numbers 1 to 3 are subadditivity and MMI. For the others Table~\ref{tab} holds in every $D\ge4$.\end{theorem}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}clll@{}}\toprule
+number&name&the $15$ null reductions&lens families, every $D\ge4$\\\midrule
+4&cyclic, five parties&15 sums of CMI&obeyed at small displacement\\
+5&toric $(3,3)$&6 sums of CMI, 9 equal to $\QE$&\textbf{violated} by some family\\
+6&coefficients up to $3$&15 sums of CMI&obeyed at small displacement\\
+7&projective plane, $m=3$&15 sums of CMI&obeyed at small displacement\\
+8&$\QS=\QE-I(A{:}D)-I(B{:}C)$&14 sums of CMI, 1 equal to $\QE$&\textbf{violated} by some family\\\bottomrule
+\end{tabular}
+\caption{The five-party inequalities beyond SSA and MMI. ``Equal to $\QE$'' is meant up to the names of the parties. ``Obeyed'' and ``violated'' are defined in Section~\ref{defs}. ``Obeyed'' is a statement about every lens family, with a bound on $\delta$ that depends on the family. It does not say that HRT entropies obey the inequality in general.}\label{tab}
+\end{table}
+\begin{theorem}[infinite families]\label{T4} Let $D\ge4$. 
+
+(a) Every toric inequality with indices $m,m'\ge3$ is violated: every lens family that violates $\QE$ violates it, with the other parties empty.
+
+(b) Every cyclic inequality, $m\ge3$ odd, and (c) every projective-plane inequality, $m\ge2$, is obeyed by every lens family at small displacement. Every null reduction of these inequalities is a sum of CMI.\end{theorem}
+\begin{theorem}[one more family]\label{T5} For $l_0,l_1,l_2,l_3\ge0$ let $L=\frac1{l_1}+\frac1{l_2}+\frac1{l_3}$, with $L=\infty$ if one of $l_1,l_2,l_3$ is zero, and
+\begin{align}W&=l_0\,I(B{:}C|E)+l_1\,I(A{:}D|BE)+l_2\,I(A{:}D|CE)+l_3\,I(A{:}D|BCE)-I(A{:}D|E),\label{W}\\
+\Wt&=W-(l_1+l_2+l_3-1)\,I(A{:}D)-l_0\,I(B{:}C).\label{Wt}\end{align}
+(a) If $L>1$, then in every $D\ge4$ some lens family violates $W$. (b) If $L<1$, every lens family obeys $W$ at small displacement. (c) No inequality $W\ge0$ or $\Wt\ge0$ follows from SSA and MMI. For $l_0,l_1,l_2\ge1$ both hold in static states. (d) $\Wt$ is superbalanced, and $\Wt=W$ for every lens family at small displacement. So (a) and (b) hold for $\Wt$ too.\end{theorem}
+Here $\QE$ is $W$ for $l_0=l_1=l_2=1$, $l_3=0$, and then $\Wt=\QS$. An example with $L<1$ is
+\[I(A{:}D|E)\ \le\ 4\bigl[I(A{:}D|BE)+I(A{:}D|CE)+I(A{:}D|BCE)\bigr]+I(B{:}C|E).\]
+\begin{corollary}\label{false} The following statement is false: ``every superbalanced static inequality that does not follow from SSA and MMI is violated by a lens family''. Counterexamples are the five-party inequalities 4, 6 and 7, the cyclic inequalities with $m\ge5$, the projective-plane inequalities with $m\ge3$, and $\Wt\ge0$ with $l_0,l_1,l_2\ge1$ and $L<1$.\end{corollary}
+This follows from Theorems \ref{T3}, \ref{T4} and \ref{T5}. The inequalities 4, 6, 7 and the members of the two families do not follow from SSA and MMI, because they are facets of the static entropy cone \cite{HC,CLY}.
+There are two different reasons. In the first three cases every null reduction is a sum of CMI, and SSA protects it. In the last case the null reduction is not such a sum; the inequality is protected because the shear of an extremal surface depends linearly on the displacement of its edge.
+
+\subsection{What is proved, what is computed, what is cited}\label{status}
+\emph{Proofs.} Theorems \ref{T1}, \ref{T2}, \ref{T4} and \ref{T5} have written proofs. They use a program in one place only, the finite check of SSA and MMI for one vector in Theorem~\ref{T5}(c), which can be replaced by the function of \cite{BF}. \emph{Exact computation.} Theorem~\ref{T3} rests on the proofs and on a finite check, the entries of the third column of Table~\ref{tab}. Numbers 4, 5 and 7 belong to the families of Theorem~\ref{T4}. All decompositions for numbers 5, 6 and 8 are printed in the appendix, so that they can be checked by hand, and two separate programs confirm the table. The count in Section~\ref{six} is an exact computation on a public list, which is partial. \emph{Citations.} That the inequalities hold in static states is due to the authors cited. SSA and MMI for HRT entropies \cite{W} are \emph{not} used for any statement about lens families: Proposition~\ref{ssa} proves SSA directly for the regions that we need. \emph{Numerical checks} (Section~\ref{num}) are not part of a proof.
+
+\emph{Limits.} All statements concern the vacuum, leading order in $G_N$, and the classes of extremal surfaces that are defined below. The violations are of order $\delta^4$ and need lenses that are close to light-like; for $\eta$ of order one $\QE$ is positive. No explicit value of $\delta_1$ is given for $D\ge5$. No law of quantum mechanics is violated: the inequalities beyond SSA are properties of static holographic states.
+
+\section{Setting and reduction}\label{setting}
+For a set $X$ of parties other than $E,O$ let $x_P=1$ if $P\in X$ and $x_P=0$ otherwise. The edge of $E\cup X$ is the graph over $y\in\R^{n-1}$
+\begin{equation}\label{edges}\begin{split}u_0&=-\delta\Bigl[u_*+\sum_P(1-x_P)f_P+\eta\sum_P(1-x_P)g_P\Bigr],\\ v_0&=-\delta\Bigl[v_*+\sum_Px_P\,g_P+\eta\sum_Px_P\,f_P\Bigr].\end{split}\end{equation}
+This generalizes \cite[eq.~(7)]{C}, where $B,C$ are of kind $f$ and $A,D$ of kind $g$. At each $y$ at most one of $u_0,v_0$ is not zero, and near $y$ the edge depends on at most one $x_P$. A party may have both kinds of lenses, in different places.
+
+\emph{Slice.} Let $(t_+,x_+)(y)$ be the edge of $E$ and $(t_-,x_-)(y)$ the edge of $E$ together with all lenses. Then $x_+-x_-=\half\delta(1+\eta)\sum_P(f_P+g_P)\ge0$. The slice is $t=t_+$ for $x\ge x_+$, $t=t_-$ for $x\le x_-$, and $t$ is linear in $x$ between. On a lens its slope in $x$ is $\pm(1-\eta)/(1+\eta)$ and its slope in $y$ is $O(\eta\delta)$. So for $\eta>0$ and small $\delta$ it is a spacelike Lipschitz slice with a constant smaller than one, as in \cite[Section 2.1]{C}. $P$ is the part between $x_-$ and $x_+$ over the support of $f_P+g_P$. At $\eta=0$ the slice is null along the lenses. The areas below make sense there, but regions are considered only for $\eta>0$.
+
+\emph{Functional.} Orient each term of $Q$ that separates $E$ from $O$ such that it contains $E$, $I=E\cup X$. For a function $f$ of $(x_P)$ let $q(f)=\sum c_If(X)$ over these terms. For a party $P$ let $n(P)$ be the sum of the $c_I$ over the terms that separate $P$ from both $E$ and $O$. Counting the terms gives $N(E,O)=q(1)$, $N(P,O)=q(x_P)+n(P)$ and $N(P,E)=q(1-x_P)+n(P)$. So the hypothesis of Theorem~\ref{T2} is equivalent to
+\begin{equation}\label{balance}q(1)=0,\qquad q(x_P)=0,\qquad n(P)=0\qquad\text{for all }P .\end{equation}
+$I(P{:}R|K\cup E)$ is minus the second difference in $x_P,x_R$ of the function $X\mapsto S(E\cup X)$ at $X=K$. For $\QE$ one has \cite[eq.~(9)]{C}
+\begin{equation}\label{qQE}q=-1\ \text{ on }\ x_Ax_D,\ x_Bx_C,\ x_Ax_Bx_D,\ x_Ax_Cx_D,\qquad q=0\ \text{ on 1 and on all other products.}\end{equation}
+
+\section{The entropy of one region up to order \texorpdfstring{$\delta^4$}{delta4}, for every \texorpdfstring{$n\ge2$}{n}}\label{one}
+This section extends Sections 3, 5 and 8 of \cite{C} from $n=2$ to every $n$. Constants $C$ and $\delta_0$ depend on the lens functions.
+
+\subsection{Extremal graphs}\label{graphs}
+Let $\Hn=\{(z,y):z>0\}$, $w=z^{-n}$, $\dd\mu=w\,\dd z\,\dd y$; gradients and products are Euclidean in $(z,y)$. A graph over $\Hn$ with $\UU=t-x$, $\VV=t+x$ has the area $\int w\rho$ with
+\begin{equation}\label{area}\rho^2=\bigl(1-\half\Pi\bigr)^2-\tfrac14M^2,\qquad\Pi=\nabla\UU\cdot\nabla\VV,\quad M=|\nabla\UU||\nabla\VV|,\qquad \rho=1-\half\Pi-\tfrac18M^2+O(M^3).\end{equation}
+Indeed $\rho^2=\det(1+pp^t-qq^t)$ with $p=\nabla(\VV-\UU)/2$, $q=\nabla(\UU+\VV)/2$, a determinant of rank two that does not see the dimension.
+
+\emph{Linear equation.} $LF:=w^{-1}\operatorname{div}(w\nabla F)=0$ has the kernel $K(z,y)=c_nz^{n+1}(z^2+|y|^2)^{-n}$ with $c_n$ from \eqref{Theta}. We write $F$ for the extension $f*K$ of a function $f$ on $\R^{n-1}$, and generally a capital letter for the extension of a function with the corresponding small letter. Let $s=(1+z^2+|y|^2)/(2z)$, the hyperbolic cosine of the distance to $(1,0)$. As in \cite[eqs.~(13)--(17)]{C} one has $|\nabla F|\le C$, $|\partial_zF|\le Cz$, $|\nabla F|\le Cs^{-n}$ away from the support of $f$, and $z^j|\nabla^j(\partial_iF\,\partial_kG)|\le C_js^{-n}$ if $f$ and $g$ have disjoint supports. For disjoint supports
+\begin{equation}\label{const}\int w\,\nabla F\cdot\nabla G\,\dd z\,\dd y=-C_n\,\br fg,\qquad C_n=(n+1)\,c_n .\end{equation}
+
+\emph{Extremal surfaces.} Let $\UU_a,\VV_a$ be the extensions of $u_0,v_0$. Stationarity of $\int w\rho$ means $\operatorname{div}(w(\nabla\UU+N^{\UU}))=0$ with
+\[N^{\UU}=\Bigl(\frac{1-\Pi/2}\rho-1\Bigr)\nabla\UU+\frac{|\nabla\UU|^2}{2\rho}\,\nabla\VV,\]
+and the same with $\UU,\VV$ exchanged. Write $\UU=\UU_a+z\varphi$, $\VV=\VV_a+z\psi$. As $L(z\varphi)=z^{-1}(\Delta-n)\varphi$ with the Laplace operator $\Delta$ of $\Hn$,
+\begin{equation}\label{nonlin}(\Delta-n)\varphi=-\bigl(z\operatorname{div}N^{\UU}-n\,N^{\UU}_z\bigr),\qquad(\Delta-n)\psi=-\bigl(z\operatorname{div}N^{\VV}-n\,N^{\VV}_z\bigr).\end{equation}
+Let $\norm g_{j,\alpha;\nu}$ be the supremum over $(z_0,y_0)$ of $s(z_0,y_0)^{\nu}$ times the $C^{j,\alpha}$ norm of $g$ on the box of size $z_0$ about $(z_0,y_0)$, rescaled to unit size. From $\Delta s=ns$ and $|\nabla s|^2_{\Hn}=s^2-1$ we get
+\[(-\Delta+n)\,s^{-\nu}=(n-\nu)(1+\nu)\,s^{-\nu}+\nu(\nu+1)\,s^{-\nu-2}.\]
+So for $0<\nu<n$ the function $s^{-\nu}$ is a barrier, and $(\Delta-n)\varphi=h$ has exactly one solution that tends to zero, with $\norm\varphi_{2,\alpha;\nu}\le C\norm h_{0,\alpha;\nu}$, by exhaustion with balls, the maximum principle and interior Schauder estimates \cite{GT}. Fix $\nu_0=n-\half$. The supports of $u_0$ and $v_0$ are disjoint, so $\norm{\nabla\UU_a\otimes\nabla\VV_a}_{1,\alpha;n}\le C\delta^2$ and $\norm{\nabla\UU_a}_{1,\alpha;0}\le C\delta$. On the ball of radius $\delta$ the right sides of \eqref{nonlin} have norm at most $C\delta^3$ and Lipschitz constant $C\delta^2$, uniformly in $0\le\eta\le1$. Hence for $\delta\le\delta_0$ there is a solution with
+\begin{equation}\label{small}|\UU-\UU_a|+|\VV-\VV_a|\le C\delta^3z\,s^{-\nu_0},\qquad|\nabla(\UU-\UU_a)|+|\nabla(\VV-\VV_a)|\le C\delta^3s^{-\nu_0}.\end{equation}
+Call this surface $\gamma_X$. A change of $\eta$ changes the data at the rate $O(\delta)$ and the product of the two gradients at the rate $O(\delta^2)$ in the weight $n$, because the supports stay disjoint. So $\varphi$ and $\psi$ are Lipschitz continuous in $\eta$ with constant $C\delta^3$.
+
+\subsection{Area}
+The cutoff is $s<1/\kappa$; let $\Hk=\{s<1/\kappa\}\subset\Hn$ and
+\[\Ac(\gamma)=\lim_{\kappa\to0}\bigl[\operatorname{Area}(\gamma\cap\{s<1/\kappa\})-\operatorname{Area}(\Hk)\bigr].\]
+The mixed terms $\int w\nabla\UU_a\cdot\nabla(z\psi)$ are boundary terms on $s=1/\kappa$: the boundary has hyperbolic area at most $C\kappa^{1-n}$, $|\psi|\le C\kappa^{\nu_0}$, and the normal derivative of $\UU_a$ is at most $C\kappa$, so they are $O(\kappa^{3/2})$ and vanish in the limit. The term $\int w|\nabla(z\varphi)||\nabla(z\psi)|$, the change of $\int wM^2$ and $\int wM^3$ are $O(\delta^6)$, since $2\nu_0>n-1$. So, uniformly in $\eta$,
+\begin{equation}\label{A}\Ac(\gamma_X)=-\half\int w\,\nabla\UU_a\cdot\nabla\VV_a-\tfrac18\int w\,|\nabla\UU_a|^2|\nabla\VV_a|^2+\mathcal R,\qquad|\mathcal R|\le C\delta^6,\quad|\mathcal R(\eta)-\mathcal R(0)|\le C\eta\,\delta^6 .\end{equation}
+If $\UU_a=0$ or $\VV_a=0$, the surface lies in a null plane and $\Ac(\gamma_X)=0$ exactly.
+
+\subsection{Which surface is the HRT surface}\label{hrt}
+\emph{The class $\El(X)$} consists of the extremal surfaces $\gamma'$ with the edge of $E\cup X$ such that (E1) $\gamma'$ is the edge of a part $r'$, on the side of $X$, of a slice $t=\hat\TT(z,y,x)$ through this edge with a Lipschitz constant smaller than one; (E2) outside a compact part $\gamma'$ is a graph over $\{s>s_0\}$ in $\Hn$, and for $\varphi'=\UU'-\UU_a$, $\psi'=\VV'-\VV_a$
+\[|\varphi'|+|\psi'|\le Cz\,s^{-\nu},\quad|\nabla\varphi'|+|\nabla\psi'|\le Cs^{-\nu}\quad\text{for some }\nu\text{ with }\ \nu>n-2,\ \ 2\nu>n-1 .\]
+\begin{lemma}\label{regular} $\El(X)$ contains every extremal surface with this edge that satisfies (E1) and is $C^n$ up to the conformal boundary, also at the point at infinity of the edge.\end{lemma}
+\begin{proof} In the metric $z^2\dd s^2$ the equation of an extremal surface is $\mathsf H+nz^{-1}(\nabla z)^\perp=0$ with the mean curvature vector $\mathsf H$. So $(\nabla z)^\perp=0$ at $z=0$, and $\UU'=u_0+O(z^2)$, $\VV'=v_0+O(z^2)$. Near a point of the edge one of $u_0,v_0$ vanishes identically, say $v_0$. In $L\VV'=-w^{-1}\operatorname{div}(wN^{\VV})$ the field $N^{\VV}$ is at least quadratic in $\nabla\VV'$. If $\VV'=z^kV_k+o(z^k)$ with $2\le k\le n$, the left side is $k(k-1-n)V_kz^{k-2}+\dots$ and the right side is $O(z^{2k-3})$, so $V_k=0$. Hence $\VV'=o(z^n)$ and $\nabla\VV'=o(z^{n-1})$. Then $N^{\UU}=O(|\nabla\VV'|)$, and the recursion for the coefficients of $\UU'$ up to $z^n$ is that of $L\UU=0$. So the differences to $\UU_a,\VV_a$ are $o(z^n)$ with gradients $o(z^{n-1})$, and $\nu=n-1$ is allowed. At infinity use the isometry $(z,y,x,t)\mapsto(z,y,x,t)/(z^2+|y|^2+x^2-t^2)$.\end{proof}
+One derivative more would be too much. For odd $n$ the extension $\UU_a$ contains a term $z^{n+1}\ln z$ whose coefficient is a multiple of $\Delta_y^{(n+1)/2}u_0$, and no extremal surface with this edge is $C^{n+1}$.
+\begin{proposition}\label{least} For $\delta\le\delta_0$ and $0<\eta\le1$ the surface $\gamma_X$ belongs to $\El(X)$, $\Ac(\gamma_X)=\min_{\gamma'\in\El(X)}\Ac(\gamma')$, and $\gamma_X$ is the only graph over $\Hn$ in $\El(X)$ with $|\nabla\UU|,|\nabla\VV|\le\frac1{10}$.\end{proposition}
+So $4G_NS(E\cup X)=\Ac(\gamma_X)$, up to the constant $\operatorname{Area}(\Hk)$, which cancels in $Q$ because $q(1)=0$.
+\begin{proof} \emph{The limit $\Ac$ exists on $\El(X)$.} The integrals of $w\nabla\UU_a\cdot\nabla\VV_a$, $w\nabla\varphi'\cdot\nabla\psi'$ and $wM^2$ converge as $2\nu>n-1$, and the mixed terms are boundary terms of size $C\kappa^{1-n}\kappa^\nu\kappa\to0$ as $\nu>n-2$. \emph{Uniqueness.} $\rho$ is convex in $p=\nabla\XX$ and concave in $q=\nabla\TT$ \cite[Section 2.3]{C}. For two such graphs with differences $\xi,\tau$ of $\XX,\TT$ the integral of $w([\rho_p]\cdot\nabla\xi-[\rho_q]\cdot\nabla\tau)$ is a limit of boundary terms of size $C\kappa^{1-n}\kappa^\nu(\kappa+\kappa^\nu)\to0$, and its integrand is positive unless $\nabla\xi=\nabla\tau=0$.
+
+\emph{Least area.} This is the argument of \cite[Section 8.3]{C}; we give the places where the dimension enters. Let $\Sigma_X$ be the slice $t=\TT_X(z,y)$ through $\gamma_X$, let $r'$ belong to $\gamma'\in\El(X)$, let $\mathcal M$ be the set of points of $\Sigma_X$ in $J^+(r')\cup J^-(r')$, and let $m$ be its boundary in $\Sigma_X$. Steps 1, 2, 4 and 5 there hold for every $n$: every point of $m$ is reached from $\gamma'$ along an outgoing null normal without focal point; the area does not increase along these normals, since their expansion $\theta$ starts at zero and $\dot\theta=-\theta^2/n-|\text{shear}|^2$; the functions
+\begin{equation}\label{f}f=z^{-1}\bigl[z^2+|y-y_0|^2+(x-x_0)^2-(t-t_0)^2\bigr]\quad\text{and}\quad 1/z\qquad\text{satisfy}\quad\Delta f=nf,\ \ \Delta(1/z)=n/z\end{equation}
+on every extremal surface of dimension $n$, with the Laplace operator of the induced metric; so $m$ is an allowed surface for $X$ in $\Sigma_X$. Step 3: a null normal of $\gamma'$ goes from $\bar q$ to $\bar p\in m$ after a length of at most $1.1|\TT'-\TT_X|\le Cz\,s^{-\nu}$, and $|\ln s(\bar p)-\ln s(\bar q)|\le C(s^{-\nu-1}+s^{-2\nu})$. The part of $\gamma'$ that crosses the cutoff in this way has an area of at most $C\kappa^{1-n}(\kappa^{\nu+1}+\kappa^{2\nu})\to0$. So the area of $m$ inside the cutoff is at most that of $\gamma'$ plus $o(1)$. Step 6: for large $s$ the surface $m$ lies in $|x-\XX_X|\le Cz\,s^{-\nu}$. As $\rho$ is convex in $p$ and $\gamma_X$ is stationary, the area of $m$ inside the cutoff minus that of $\gamma_X$ is at least a boundary term of size $C\kappa^{1-n}\kappa^\nu\kappa\to0$. Hence $\Ac(\gamma')\ge\Ac(\gamma_X)$.\end{proof}
+Not covered, as in \cite{C}, are homology regions that are null somewhere, singular surfaces, and surfaces that meet the conformal boundary with less regularity.
+
+\subsection{Other cutoffs}
+Let $\zeta>\kappa$ be a cutoff with $\ln(\zeta/z)$ of class $C^1$ up to $z=0$, and the same in inverted coordinates near infinity. Since $w(\rho-1)$ is absolutely integrable, its integral has the same limit as before. The hyperbolic area over $y$ is $z_X(y)^{1-n}/(n-1)$ plus terms without $\kappa$, where $z_X(y)$ is the height of the cutoff on $\gamma_X$. Over the support of $f_P+g_P$ compare $\gamma_X$ with the surface in which only $P$ is displaced; it lies in a null plane and depends only on $x_P$. The two surfaces differ by $O(\kappa^{n+1/2})$ at the cutoff, so $z_X^{1-n}$ changes by $O(\kappa^{3/2})$, and what remains is affine in $x_P$. By \eqref{balance} it cancels in $q$. \emph{So the sum of the terms that separate $E$ from $O$ does not depend on the cutoff, for even and for odd $D$.}
+
+\subsection{The combination}
+At $\eta=0$ we have $\UU_a=-\delta\,U_X$ and $\VV_a=-\delta\,V_X$ with $U_X=U_*+\sum(1-x_P)F_P$ and $V_X=V_*+\sum x_PG_P$. With \eqref{A}, \eqref{const} and \eqref{balance} the sum $q(S)$ of the terms that separate $E$ from $O$ is
+\begin{equation}\label{comb}4G_N\,q(S)=-\frac{\delta^2C_n}2\sum_{P\ne R}q(x_Px_R)\,\br{g_P}{f_R}-\frac{\delta^4}8\,q\Bigl(\int w\,|\nabla U_X|^2|\nabla V_X|^2\Bigr)+O(\delta^6)+O(\eta\,\delta^2).\end{equation}
+For $LF=LF'=0$ one has $L(\nabla F\cdot\nabla F')=2\,\sg[F]{:}\sg[F']$, where $\sg$ is the trace-free part of the matrix of second derivatives. As $\nabla G\cdot\nabla G'=\half L(GG')$, it follows for disjoint supports, as in \cite[Section 6]{C}, that
+\begin{equation}\label{shear}\int w\,\nabla F\cdot\nabla F'\;\nabla G\cdot\nabla G'=\int w\,G\,G'\;\sg[F]{:}\sg[F'].\end{equation}
+Therefore for all lens families, uniformly in $\eta$,
+\begin{gather}\label{cmi}4G_N\,I(P{:}R|K\cup E)=\frac{\delta^2C_n}2\,c_{PR}(\eta)+\delta^4e_K+O(\delta^6+\eta\,\delta^4),\\
+c_{PR}(\eta)=(1+\eta^2)\bigl(\br{f_P}{g_R}+\br{f_R}{g_P}\bigr)+2\eta\bigl(\br{f_P}{f_R}+\br{g_P}{g_R}\bigr),\notag\end{gather}
+and if $P$ and $R$ are both only of kind $g$, then
+\begin{equation}\label{eK}e_K=\tfrac14\int w\,G_PG_R\,|\sg[U_K]|^2 .\end{equation}
+For two parties of kind $f$ the same holds with $F_PF_R$ and $V_K$.
+
+\section{Proof of Theorems \ref{T1} and \ref{T2}}\label{proofs}
+Formula \eqref{main} follows from \eqref{cmi}, \eqref{eK} and \eqref{shear}: at $\eta=0$ the term $I(B{:}C|E)$ is zero, and $|\sg[F_C]|^2+|\sg[F_B]|^2-|\sg[F_B+F_C]|^2=-2\,\sg[F_B]{:}\sg[F_C]$. If $c_4>0$, then $\QE<0$ for small $\delta$ and $0<\eta<c\,\delta^2$ with any $c<c_4/c_2$.
+
+\subsection{Lenses in a cluster}\label{clust}
+Let all functions $f_P$ and $u_*$ live in a cluster of size $r$ at $y=0$: $f_P(y)=b_P\,r^{-(n-1)}\phi_P(y/r)$ and $u_*(y)=b_0\,r^{-(n-1)}\phi_0(y/r)$ with fixed disjoint $\phi$ of integral one, $\phi_P\ge0$. The functions $g_P$ and $v_*$ are fixed, with disjoint supports in $1\le|y|\le3$, $c_n\int g_P|y|^{-2n}\dd y=a_P$ and $c_n\int v_*|y|^{-2n}\dd y=a_0$. Put $R=|(z,y)|$, $\cos\theta=z/R$. In the region $r\ll R\ll1$
+\[U_X=b_XK\,(1+O(r/R)),\quad V_X=a_X\,z^{n+1}(1+O(R)),\quad b_X=b_0+\sum b_P(1-x_P),\quad a_X=a_0+\sum a_Px_P,\]
+with the same relative errors for the gradients (absolute errors if $a_X$ or $b_X$ is zero), and
+\[z^{-n}\,|\nabla K|^2\,|\nabla z^{n+1}|^2=c_n^2(n+1)^2\,R^{-n}\cos^{3n}\theta\,\bigl[(n+1)^2-4n\cos^2\theta\bigr].\]
+The volume element is $R^{n-1}\dd R\,\dd\Omega$, so this region gives $\Theta_n\,a_X^2b_X^2\ln(1/r)+O(1)$ with
+\[\Theta_n=c_n^2(n+1)^2\int_{\text{half-sphere}}\cos^{3n}\theta\,\bigl[(n+1)^2-4n\cos^2\theta\bigr]\,\dd\Omega .\]
+The mean of $\cos^2\theta$ with the weight $\cos^{3n}\theta$ is $\frac{3n+1}{4n}$, and $(n+1)^2-(3n+1)=n(n-1)$. This gives \eqref{Theta}; the values are $7.16197$, $24.44620$ and $62.69248$ for $D=4,5,6$. The regions $R\le Cr$, $R\sim1$ and $R$ large contribute $O(1)$. Hence
+\begin{equation}\label{log}\int w\,|\nabla U_X|^2|\nabla V_X|^2=\Theta_n\,a_X^2\,b_X^2\,\ln(1/r)+O(1).\end{equation}
+In the same way \eqref{c4} becomes
+\begin{equation}\label{cluster}c_4=\half\,\Theta_n\,a_A\,a_D\,b_B\,b_C\,\ln(1/r)+O(1),\end{equation}
+which proves Theorem~\ref{T1}(a).
+
+\emph{Proof of Theorem~\ref{T2}.} Take the cluster family with the numbers $a_P,b_P,a_0,b_0$. By (i) the first term in \eqref{comb} vanishes; for $P=R$ note $q(x_P(1-x_P))=0$. So
+\[4G_N\,q(S)=-\frac{\delta^4}8\Bigl[\Theta_n\,q(a_X^2b_X^2)\ln(1/r)+O(1)\Bigr]+O(\delta^6)+O(\eta\,\delta^2).\]
+By (ii) choose $r$ small, then $\delta$ small (the bounds depend on $r$), then $\eta<c\,\delta^2$. This gives $q(S)<0$. By \eqref{exactQ} in Section~\ref{additive}, $Q=q(S)$ for small $\delta$.\qed
+
+For $\QE$ the choice $a_A=a_D=b_B=b_C=1$, $a_0=b_0=0$ satisfies (i), and by \eqref{qQE} the value in (ii) is $4$.
+
+\subsection{Interlaced lenses in every dimension}\label{inter}
+We prove Theorem~\ref{T1}(b). For $b\in\R^{n-1}$ let $K_b(z,y)=K(z,y-b)$ and $\varrho_b=z/(z^2+|y-b|^2)$, so $K_b=c_nz\,\varrho_b^n$. The function $\ln\varrho_b$ has hyperbolic gradient of length one, and its Hessian in $\Hn$ is $-(g-\dd\ln\varrho_b\otimes\dd\ln\varrho_b)$, with the metric $g$. The Euclidean trace-free Hessian of $z\phi$ is $z$ times the trace-free hyperbolic Hessian of $\phi$. Hence
+\[\sg[K_b]{:}\sg[K_c]=\bigl(n(n+1)c_n\bigr)^2z^{-2}\varrho_b^n\varrho_c^n\bigl(\cos^2\vartheta-\tfrac1n\bigr),\]
+where $\vartheta$ is the angle between the geodesics of $\Hn$ from the point $(z,y)$ to $b$ and to $c$. By \eqref{shear}, for four point sources,
+\begin{equation}\label{J}J:=\int w\,(\nabla K_a\cdot\nabla K_d)(\nabla K_b\cdot\nabla K_c)=n^2(n+1)^2c_n^4\int_{\Hn}(\varrho_a\varrho_b\varrho_c\varrho_d)^n\bigl(\cos^2\vartheta-\tfrac1n\bigr)\,\dd\mu .\end{equation}
+Let $T$ be the hyperbolic sine of the distance to the geodesic $bc$ and $T'$ that of the distance to $ad$. Then $\varrho_b\varrho_c|b-c|^2=\sin^2(\vartheta/2)=1/(1+T^2)$, so
+\begin{equation}\label{J2}J=\frac{n^2(n+1)^2c_n^4}{|b-c|^{2n}|a-d|^{2n}}\int_{\Hn}\phi_1(T)\,\phi_2(T')\,\dd\mu,\quad\phi_1=\frac{\bigl(1-\frac2{1+T^2}\bigr)^2-\frac1n}{(1+T^2)^n},\quad\phi_2=\frac1{(1+T'^2)^n}.\end{equation}
+Now let $b,a,c,d$ lie on a circle or a line in this cyclic order. Then the geodesics $bc$ and $ad$ lie in one hyperbolic plane and cross. Use the coordinates $Y\in\R^n$ of the hyperboloid $\{Y_0^2-|Y|^2=1\}$ about the crossing point. There $\dd\mu=(1+|Y|^2)^{-1/2}\dd Y$, $T=|Y_{\perp e}|$ and $T'=|Y_{\perp e'}|$ with unit vectors $e,e'$ that are not parallel; $Y_{\perp e}$ is the part of $Y$ orthogonal to $e$.
+
+\emph{Fourier transform of $\phi_1$ on $\R^{n-1}$.} Let $\beta=\frac{n+1}2$. From
+\[\int_{\R^{n-1}}(1+T^2)^{-a}e^{i\xi\cdot T}\dd T=\frac{2\pi^{(n-1)/2}}{\Gamma(a)}\Bigl(\frac{|\xi|}2\Bigr)^{a-\frac{n-1}2}\mathcal K_{a-\frac{n-1}2}(|\xi|)\]
+with the modified Bessel functions $\mathcal K_j$ and three uses of $\mathcal K_{j+1}(k)=\mathcal K_{j-1}(k)+\frac{2j}k\mathcal K_j(k)$ we get for $k=|\xi|$
+\begin{align}\frac{\Gamma(n+2)}{2\pi^{(n-1)/2}}\,\hat\phi_1&=\Bigl(\frac k2\Bigr)^{\beta}\bigl[(n^2-1)\mathcal K_\beta-2(n+1)k\mathcal K_{\beta+1}+k^2\mathcal K_{\beta+2}\bigr]\notag\\
+&=\Bigl(\frac k2\Bigr)^{\beta}\bigl[k^2\mathcal K_\beta-(n-1)k\mathcal K_{\beta-1}\bigr]=\Bigl(\frac k2\Bigr)^{\frac{n+1}2}k^2\,\mathcal K_{\frac{n-3}2}(k)>0 .\label{pos}\end{align}
+The transform $\hat\phi_2$ is positive as well, and both are integrable. For $\varepsilon>0$ let $g_\varepsilon(Y)=(1+|Y|^2)^{-1/2}e^{-\varepsilon|Y|^2}$. It is a superposition of Gaussians, so $\hat g_\varepsilon>0$, and for $\varepsilon\to0$ and $l\ne0$ it tends to $\hat g_0(l)=2\pi^{\frac{n-1}2}(2/|l|)^{\frac{n-1}2}\mathcal K_{\frac{n-1}2}(|l|)>0$. By Fubini
+\[\int_{\R^n}\phi_1(|Y_{\perp e}|)\,\phi_2(|Y_{\perp e'}|)\,g_\varepsilon(Y)\,\dd Y=(2\pi)^{-2(n-1)}\int_{e^\perp}\!\int_{e'^\perp}\hat\phi_1(\xi)\,\hat\phi_2(\xi')\,\hat g_\varepsilon(\xi+\xi')\,\dd\xi'\,\dd\xi>0 .\]
+For $\varepsilon\to0$ the left side converges to $\int\phi_1\phi_2\,\dd\mu$ by dominated convergence, because $T^2+T'^2\ge c|Y|^2$ gives $|\phi_1\phi_2|\le C(1+c|Y|^2)^{-n}$. By Fatou's lemma the limit is at least the same double integral with $\hat g_0$, which is positive; the set $\xi+\xi'=0$ has measure zero. So $J>0$.
+
+$J$ is continuous as long as the four points are distinct, and $c_4=\half\iiiint f_B\,f_C\,g_A\,g_D\,J$. So $c_4>0$ for all lenses with supports in sufficiently small balls about the four points.\qed
+
+For $n=2$ the function \eqref{pos} is $\frac\pi{12}k^3e^{-k}$ up to a constant factor, in agreement with \cite[Section 6]{C}. For $n\ge3$ and four points that do not lie on one circle or line, the geodesics $bc$ and $ad$ do not meet, and the argument does not apply.
+
+\section{The terms that do not separate \texorpdfstring{$E$ from $O$}{E from O}}\label{additive}
+The other terms of $Q$ are entropies of unions of lenses, or, by purity, of their complements. We show that at leading order in $G_N$ they are exactly additive, so that they cancel. SSA is not used.
+
+\emph{The class $\Cl(L)$.} Let $L$ be a bounded region with edge $\partial L$ on a spacelike slice of the boundary. $\Cl(L)$ consists of the extremal surfaces $\gamma$, spacelike and smooth in $z>0$, not necessarily connected, with compact closure $\gamma\cup\partial L$, such that $\gamma$ is the boundary in $z>0$ of a part $r$, $r\cap\{z=0\}=L$, of a slice $t=\hat\TT(z,y,x)$ with a Lipschitz constant smaller than one. For a cutoff $\zeta>\kappa$ let $4G_NS_\kappa(L)$ be the infimum of $\operatorname{Area}(\gamma\cap\{\zeta>\kappa\})$ over $\gamma\in\Cl(L)$. For a term $I$ of $Q$ that contains neither $E$ nor $O$ let $S(I)=S_\kappa(I)$, and for one that contains both take the complement. $Q$ is the limit $\kappa\to0$ of the whole combination.
+
+\begin{lemma}[a static barrier works in spacetime]\label{barrier} Let $G$ be the minimal hypersurface over the strip $|x|<1$ in the slice $t=0$, invariant in $y$, and let $h_n$ be its height. Let $F(z,x)=\lambda$ on the dilate $\lambda G$. Consider $F$ as a function on AdS$_{n+2}$ that does not depend on $t$ and $y$. On an extremal surface $\gamma$ with compact closure $F$ is at most its supremum at the edge.\end{lemma}
+\begin{proof} The profile of $G$ satisfies $x'(z)=-(z/h_n)^n(1-(z/h_n)^{2n})^{-1/2}$. So $h_n$ is finite, $x(z)$ is concave, the dilates foliate $\{z>0\}$, $F$ is smooth there and continuous up to $z=0$, where $F=|x|$. Let $\mathcal H$ be a level set $\{F=\lambda\}$, with all $t$ and $y$, let $\nu$ be its unit normal in the direction of growing $F$, $\nu_z\ge0$ the cosine of its angle with the $z$ axis, and $k(v,v)=\langle D_v\nu,v\rangle$. For unit vectors $k=-\nu_z$ in the directions of $y$. Along the profile $k=(n-1)\nu_z$, since $G$ is minimal. For the unit vector $\mathbf t$ along $t$ we have $k(\mathbf t,\mathbf t)=+\nu_z$, because $g_{tt}=-z^{-2}$. There are no mixed terms with $\mathbf t$.
+
+A spacelike $n$-plane in the tangent space of $\mathcal H$ has an orthonormal basis $e_1,\dots,e_{n-1}$, $\cosh a\,e_n+\sinh a\,\mathbf t$ with $e_1,\dots,e_n$ tangent to $\lambda G$. The trace of $k$ over it is $\sinh^2a\,[k(e_n,e_n)+\nu_z]\ge0$, because the trace over $\lambda G$ is zero and all principal curvatures of $\lambda G$ are at least $-\nu_z$. On $\gamma$ the mean curvature vector is zero, so $\Delta F$ is the trace of the Hessian of $F$ over the tangent plane. Where the gradient of $F|_\gamma$ vanishes, the tangent plane is tangent to $\mathcal H$, and $\Delta F=|\nabla F|\tr k\ge0$. Elsewhere it differs from such a plane by $O(|\nabla(F|_\gamma)|)$. So $\Delta F\ge-C\,|\nabla(F|_\gamma)|$ on compact parts of $\gamma$, with a bounded drift term. By the strong maximum principle a maximum in $z>0$ above the supremum at the edge makes $F$ constant on a component of $\gamma$ that does not reach the edge. This component is compact, and the integral of $\Delta(1/z)=n/z>0$ over it would be zero, a contradiction.\end{proof}
+\begin{lemma}[additivity]\label{additivity} Let $\Omega_1,\dots,\Omega_N\subset\R^{n-1}$ be compact and disjoint, and let $L_1,\dots,L_N$ be regions on one spacelike slice of the boundary with $\overline{L_i}\subset\{|x|+|t|<\varepsilon,\ \dist(y,\Omega_i)<\varepsilon\}$. There is $\varepsilon_0>0$, which depends on the sets $\Omega_i$ only, such that for $\varepsilon\le\varepsilon_0$
+\[\Cl(L_1\cup\dots\cup L_N)=\{\gamma_1\cup\dots\cup\gamma_N:\ \gamma_i\in\Cl(L_i)\},\qquad S_\kappa(L_1\cup\dots\cup L_N)=\sum_iS_\kappa(L_i)\ \text{ for every }\kappa .\]\end{lemma}
+\begin{proof} Let $\varrho$ be the least distance of two of the $\Omega_i$, and let $\gamma$ be in the class for the union, with the part $r$ of a slice $\Sigma'$.
+
+\emph{Slab.} Let $p_0=(0,y_0,x_0,t_0)$ be strictly spacelike to the edge. The function $f$ of \eqref{f} satisfies $\Delta f=nf$ on $\gamma$ and tends to $+\infty$ at the edge, so $f>0$ on $\gamma$, by the maximum principle and the argument with $1/z$ above. This holds for all $p_0$ with $|x_0|>\varepsilon+|t_0|$. If $|x|+|t|>\varepsilon$ at a point of $\gamma$, say with $x,t\ge0$, then $y_0=y$, $t_0=-T$ and $x_0$ slightly larger than $\varepsilon+T$ give $f<0$ for large $T$. So $|x|+|t|\le\varepsilon$ on $\gamma$.
+
+\emph{Height.} By Lemma~\ref{barrier}, $z\le h_n\varepsilon$ on $\gamma$.
+
+\emph{Gap.} Let $\dist(y_0,\Omega_i)\ge\frac38\varrho$ for all $i$. For $\varepsilon<\varrho/16$ all points of the diamond $|t|+(x^2+|y-y_0|^2)^{1/2}<\varrho/4$ of the boundary are strictly spacelike to the edge. As above, $\gamma$ contains no point that is causally related to the diamond, hence no point with $|t|+(z^2+x^2+|y-y_0|^2)^{1/2}<\varrho/4$. For small $\varepsilon$ this set contains all points over $y_0$ with $|x|+|t|\le\varepsilon$ and $z\le h_n\varepsilon$. So $\gamma$ has no point over $\Omega=\{y:\dist(y,\Omega_i)\ge\frac38\varrho\text{ for all }i\}$.
+
+\emph{Region.} So over $\Omega$ the part $r$ is a union of components of $\Sigma'$ over $\Omega$. Each component contains boundary points outside the $L_i$, which are not in $r$. Hence $r$ is empty over $\Omega$, and $\gamma$ and $r$ are unions of parts $\gamma_i,r_i$ over $\dist(y,\Omega_i)<\frac38\varrho$, with $\gamma_i\in\Cl(L_i)$.
+
+\emph{Converse.} Let $\gamma_i\in\Cl(L_i)$, with parts $r_i$ of slices $t=\TT_i$. The same bounds hold on $\gamma_i$. As $\{|x|\le\varepsilon,\ z\le h_n\varepsilon\}$ is convex, $r_i$ lies over it as well. Replace $\TT_i$ by $\max(-\varepsilon,\min(\varepsilon,\TT_i))$. The Lipschitz constant $l_i<1$ does not grow, and the values on $\gamma_i$ and $\overline{L_i}$ do not change. So $|t|\le\varepsilon$ on $r_i$, the sets over which the $r_i$ lie have distances of at least $\varrho/4$, and $t$ has on their union a Lipschitz constant of at most $\max(l_i,8\varepsilon/\varrho)<1$. Its extension to all $(z,y,x)$ with the same constant (McShane) is a slice that contains all $r_i$.
+
+The formula for $S_\kappa$ follows, since the area inside the cutoff is the sum of the areas.\end{proof}
+A single lens has cusps where its two edges meet. The next lemma says that there is nevertheless a surface for it.
+\begin{lemma}[one thin lens has a surface]\label{single} For every lens family there is $\delta_2>0$ such that $\Cl(P)$ is not empty for every lens $P$, $0<\delta<\delta_2$ and $0<\eta\le1$.\end{lemma}
+\begin{proof} By the converse part of Lemma~\ref{additivity} we may treat the supports of $f_P$ and $g_P$ separately. Let $P$ be of kind $f$; for kind $g$ use the inverse boost.
+
+\emph{Boost.} In the coordinates $\eta^{1/2}u$, $\eta^{-1/2}v$ the lens is $\{t=-\omega(y),\ |x|<\omega(y),\ \omega(y)>0\}$ with $\omega=\half\eta^{1/2}\delta f_P$. Put $\epsilon=\norm\omega_{C^4}\le C\delta$, uniformly in $\eta$.
+
+\emph{First surface.} Let $G$ be the surface of Lemma~\ref{barrier}, with Euclidean unit normal $\mathbf n$ in the plane of $(z,x)$, and
+\[\gamma_0=\{(z,x)\in\omega(y)\,G,\ t=-\omega(y),\ \omega(y)>0\},\qquad\xi=z/\omega(y)\le h_n .\]
+For $\omega_0=\omega(y_0)$ and $y=y_0+\omega_0Y$ one has $D_Y^k(\omega/\omega_0)=\omega_0^{k-1}D^k\omega$ for $k\ge1$. So on hyperbolic balls of radius one $\gamma_0$ is, in units of $z$, within $O(\epsilon)$ in $C^{3,\alpha}$ of the product surface $\omega_0G\times\R^{n-1}$. As $z\le h_n\omega$, the points where $\omega\to0$ are at infinite distance. So $\gamma_0$ is complete with bounded geometry, whatever the set $\{f_P>0\}$ is. Let $|\phi|_j$ be the supremum of $\xi^{-1}$ times the $C^{j,\alpha}$ norm of $\phi$ on hyperbolic unit balls. The mean curvature vector of $\gamma_0$ has the components $z\Delta_y\omega$ and $z\,\mathsf s\,\Delta_y\omega$, with the support function $\mathsf s=\mathbf n\cdot(z,x)$ of $G$, up to $O(\epsilon^2\xi^n)$. So it is at most $C\epsilon$ in the norm $|\cdot|_0$.
+
+\emph{Linear part.} For a displacement $z(\phi\,\mathbf n+\psi\,\partial_t)$ of the product surface the linearized equations are $-\mathcal P_1\phi$ and $-\mathcal P_2\psi$ with
+\[\mathcal P_1=-\Delta-n(n-1)\nu_z^2+n,\qquad\mathcal P_2=-\Delta+n .\]
+On $\gamma_0$, with its own Laplace operator, the difference is an operator of norm at most $C\epsilon$ from $|\cdot|_2$ to $|\cdot|_0$.
+
+\emph{Barriers.} On a minimal surface of dimension $n$ in $\mathbb H^{n+1}$ one has $\Delta z^p=-p\,z^p[n-(p+1)(1-\nu_z^2)]$, so $\mathcal P_2z^p\ge(1+p)(n-p)z^p$ for $p=1,\half$. Dilations are isometries, so $j=\mathsf s/z>0$ satisfies $\mathcal P_1j=0$. With the Euclidean arc length $\varsigma$ of the profile, measured from the top, let $\beta_p=j\,\tau_p$, where $\tau_p=0$ at the edge and
+\[\tau_p'=-\frac{z^{n-2}}{j^2}\int_0^\varsigma z^{-n}\,j\,z^p\,\dd\varsigma' .\]
+Then $\mathcal P_1\beta_p=z^p$ and $cz^p\le\beta_p\le Cz^p$, as $p<n$. As functions of $\xi$, also after multiplication with $\omega(y)^{-a}$ for a small $a>0$, these functions are strict supersolutions on $\gamma_0$ for small $\epsilon$, because $|\dd\ln\omega|\le\epsilon\,\xi$ in the hyperbolic metric. Hence $\mathcal P_i\phi=h$ has a solution with $|\phi|_2\le C|h|_0$, by Dirichlet problems on compact parts and interior Schauder estimates. It is the only solution with $|\phi|\le C\xi$: divided by the barrier with $p=\half$ and the factor $\omega^{-a}$, the difference of two solutions tends to zero at every end, and the maximum principle applies.
+
+\emph{Contraction.} The remaining terms are quadratic in $|\cdot|_2$. So for small $\epsilon$ there is an extremal surface $\gamma=\gamma_0+z(\phi\,\mathbf n+\psi\,\partial_t)$ with $|\phi|_2+|\psi|_2\le C\epsilon$. The displacement keeps $y$ fixed and is at most $C\epsilon z\xi$. So $\gamma$ is embedded, and its closure is $\gamma\cup\partial P$, also at the cusps.
+
+\emph{Slice.} Let $t=-\omega(y)+z\psi$ on $\gamma$ and $t=-\omega(y)$ on $\{z=0\}$. Take two points of heights $z\ge z'$. If their distance is at most $cz$, they lie on one patch of $\gamma$ on which $|\nabla t|\le C\epsilon$. If not, or if one of them has height zero, then $|t-t'|\le|\omega(y)-\omega(y')|+C\epsilon(z+z')$, which is at most $C\epsilon$ times their distance. So $t$ has a Lipschitz constant $C\epsilon$ and extends to a slice, and $r$ is the inside of $\gamma$. The inverse boost maps this slice to one with a Lipschitz constant smaller than one, which depends on $\eta$.\end{proof}
+The lemma does not say that $\gamma$ has least area or that it is the only surface for $P$. This is not needed: it shows that $S_\kappa(P)$ is a finite number for every $\kappa$.
+
+\emph{Consequence.} Let $Q$ satisfy \eqref{balance}. Apply Lemma~\ref{additivity} with the supports of $f_P+g_P$ as sets $\Omega_i$. For every lens family there is $\delta_1>0$ such that for $\delta<\delta_1$ and $0<\eta\le1$ the terms of $Q$ that do not separate $E$ from $O$ add up to $\sum_Pn(P)\,S_\kappa(P)=0$ for every $\kappa$. Hence, at leading order in $G_N$,
+\begin{equation}\label{exactQ}Q=q(S)\qquad\text{for }0<\delta<\delta_1,\ 0<\eta\le1 .\end{equation}
+In particular $\QS=\QE$ and $\Wt=W$ there. For the extremal form and small $\delta$ this also supplies the subadditivity that is assumed in \cite[Corollary 3]{C}.
+
+\section{What every lens family obeys at small displacement}\label{obey}
+\begin{proposition}[strong subadditivity for lens families]\label{ssa} For every lens family and all $P,R,K$ there is $\delta_1>0$ such that $I(P{:}R|K\cup E)\ge0$ for $0<\delta<\delta_1$ and $0<\eta\le1$, in every $D\ge4$.\end{proposition}
+\begin{proof} If $P$ or $R$ has no lens, $I=0$. If $c_{PR}(0)>0$ in \eqref{cmi}, then $c_{PR}(\eta)\ge c_{PR}(0)$ and the term of order $\delta^2$ wins. Let $c_{PR}(0)=\br{f_P}{g_R}+\br{f_R}{g_P}=0$. The bracket of two non-zero functions is positive, so $P$ and $R$ are both only of kind $f$ or both only of kind $g$; let it be $g$. Let $I_0$ be the value at $\eta=0$ that \eqref{A} defines. There $\UU_a=-\delta\,U_K$ is the same for the four surfaces. If $U_K=0$, all four lie in a null plane and $I_0=0$ exactly. If $U_K\ne0$, then $\sg[U_K]$ is not identically zero: otherwise $U_K$ would be a polynomial of degree at most two, and a polynomial that tends to zero at infinity is zero. So $e_K>0$ in \eqref{eK}, and $4G_NI_0\ge\delta^4e_K-C\delta^6>0$ for small $\delta$. For $\eta>0$ the quadratic term in \eqref{A} is exact and the other terms are Lipschitz in $\eta$, so
+\[4G_N(I-I_0)\ge\eta\,\delta^2\,C_n\,\br{g_P}{g_R}-C\eta\,\delta^4\ \ge0\]
+for small $\delta$.\end{proof}
+\begin{corollary}\label{obeys} Let every null reduction of $Q$ be a sum of CMI. Then $Q$ is superbalanced, and every lens family obeys $Q$ at small displacement, for every choice of the two parties that play the roles of $E$ and $O$, in every $D\ge4$.\end{corollary}
+\begin{proof} A sum of CMI vanishes on the function 1, so $N(E,O)=q(1)=0$ for every pair. By \eqref{exactQ} $Q=q(S)$, and by the chain rule $q(S)$ is a finite sum of terms $I(P{:}R|K\cup E)$ with single parties $P,R$. Use Proposition~\ref{ssa}.\end{proof}
+For other states and regions one has the weaker statement: if the entropies of all unions of the parties other than $E,O$ are additive, and if SSA holds, then $Q\ge0$. For HRT entropies SSA is the theorem of \cite{W}, under the assumptions of that paper. Without additivity the remaining terms have no definite sign, and nothing follows.
+
+\section{Proof of Theorems \ref{T3} and \ref{T4}}\label{families}
+\subsection{Toric inequalities}
+Let $m=2\mu+1$ and $m'=2\mu'+1$ be odd, with parties $A_1,\dots,A_m,B_1,\dots,B_{m'}$ in a pure state and cyclic indices. The toric inequality \cite[eq.~(4)]{CSWZ} is
+\[\sum_{i,j}S(A_i^+B_j^-)-\sum_{i,j}S(A_i^-B_j^-)-S(A_1\cdots A_m)\ \ge0,\]
+where $A_i^+$, $A_i^-$, $B_j^-$ are the runs of $\mu+1$, $\mu$, $\mu'$ consecutive parties that start at $A_i$, $A_i$, $B_j$. Take $E=A_1$ and $O=B_1$. A term with $A_1$ and without $B_1$ has a run of $a$'s that contains $A_1$, of length $\mu+1$ (sign $+$) or $\mu$ (sign $-$), and a run of $\mu'$ $b$'s that avoids $B_1$. In a term with $B_1$ and without $A_1$ take the complement: its run of $a$'s contains $A_1$ and has length $\mu$ (sign $+$) or $\mu+1$ (sign $-$), and its run of $b$'s avoids $B_1$ and has length $\mu'+1$. So for a product of a function $f$ of the $a$ variables and a function $g$ of the $b$ variables
+\[q(fg)=[\Pi_{\mu+1}(f)-\Pi_\mu(f)]\,[\Gamma_{\mu'}(g)-\Gamma_{\mu'+1}(g)]-f(1)\,g(0),\]
+where $\Pi_k$ is the sum over the runs of length $k$ that contain $A_1$, $\Gamma_k$ the sum over the runs of length $k$ that avoid $B_1$, and $f(1)$, $g(0)$ are the values with all $a$'s, with no $b$.
+
+Let only $a=A_2$, $a'=A_{\mu+2}$, $b=B_2$, $b'=B_{\mu'+2}$ be non-empty besides $E,O$. This needs $m,m'\ge3$. Counting runs, $\Pi_{\mu+1}-\Pi_\mu$ is $1,1,1,0$ on $1,x_a,x_{a'},x_ax_{a'}$, and $\Gamma_{\mu'}-\Gamma_{\mu'+1}$ is $1,0,0,-1$ on $1,x_b,x_{b'},x_bx_{b'}$. So $q=-1$ on $x_bx_{b'}$, $x_ax_{a'}$, $x_ax_bx_{b'}$, $x_{a'}x_bx_{b'}$, and $q=0$ on 1 and on all other products. By \eqref{qQE} these are the values of $\QE$ with $\{A,D\}=\{b,b'\}$ and $\{B,C\}=\{a,a'\}$. A functional on functions of four variables in $\{0,1\}$ is determined by its values on the products. So the null reduction is $\QE$.
+
+Toric inequalities are superbalanced. A pair of $a$'s is separated by as many runs of length $\mu+1$ as of length $\mu$, because the complements of the runs of one length are the runs of the other. For a pair of $b$'s the two double sums agree term by term. A pair $A_a,B_b$ is separated by $(\mu+1)(\mu'+1)+\mu\mu'$ terms with sign $+$ of the first sum, by $\mu(\mu'+1)+(\mu+1)\mu'$ terms of the second sum, and by the last term, and $1-1=0$. This remains true if some parties are empty. So \eqref{exactQ} applies, and it proves Theorem~\ref{T4}(a). The programs find for $m,m'\le13$ that with these six parties the toric inequality is number 5 itself.
+
+\subsection{Cyclic inequalities}
+Let $m=2\mu+1$. The inequality is $\sum_iS(A_i\cdots A_{i+\mu})-\sum_iS(A_i\cdots A_{i+\mu-1})-S(A_1\cdots A_m)\ge0$ with a purifier $O$. For arcs of indices write $[i,j]$ for $\{A_i,\dots,A_j\}$.
+
+\emph{Pair $(A_1,O)$.} The runs of length $\mu+1$ and $\mu$ that contain $A_1$ are $L_j=[1-j,1-j+\mu]$, $j=0,\dots,\mu$, and $L_j\cap L_{j+1}$, $j=0,\dots,\mu-1$. The union of all $L_j$ is everything, and $(L_0\cup\dots\cup L_j)\cap L_{j+1}=L_j\cap L_{j+1}$. So the reduction telescopes:
+\[\sum_{j=0}^{\mu-1}\bigl[S(L_0\cup\dots\cup L_j)+S(L_{j+1})-S(L_j\cap L_{j+1})-S(L_0\cup\dots\cup L_{j+1})\bigr],\]
+a sum of $\mu$ CMI.
+
+\emph{Pair $(A_1,A_{1+j})$, $1\le j\le\mu$}, which is enough by reflection. The runs with $A_1$ and without $A_{1+j}$ end at $e=1,\dots,j$. The runs with $A_{1+j}$ and without $A_1$ have as complements $O$ together with the runs that end at the same $e$. With $M_e=[e-\mu+1,e]$ and $M_e'=[e-\mu,e]$ the reduction is
+\[\sum_{e=1}^{j}\bigl[S(M'_e)+S(O\,M_e)-S(M_e)-S(O\,M'_e)\bigr]=\sum_{e=1}^jI(A_{e-\mu}{:}O\,|\,M_e).\]
+
+\subsection{Projective-plane inequalities}
+Let $A_i^{(k)}$ be the run of $k$ parties that starts at $A_i$, and the same for $B$, with $2m$ parties in a pure state. The inequality \cite[eq.~(6)]{CSWZ} is
+\begin{equation}\label{rp2}\half\sum_{i,j=1}^m\bigl[S(A_i^{(j)}B_{i+j-1}^{(m-j)})+S(A_i^{(j)}B_{i+j}^{(m-j)})\bigr]-\sum_{i,j=1}^mS(A_i^{(j-1)}B_{i+j-1}^{(m-j)})-S(A_1\cdots A_m)\ \ge0 .\end{equation}
+\emph{Coordinates.} Place $A_k$ and $B_k$ at the site $k\in\Z/m$. For $x\ne y$ in $\half\Z/m$ let $R(x,y)$ consist of the $A_k$ with $k$ strictly between $x$ and $y$, going up from $x$, the $B_k$ with $k$ strictly between $y$ and $x$, going up from $y$, both $A_y,B_y$ if $y$ is an integer, and no party of the site $x$ if $x$ is an integer. The complement of $R(x,y)$ is $R(y,x)$. The terms with sign $+$ in \eqref{rp2} are the $R(x,y)$ for which $x-y$ is an integer (``even''), those of the second sum are the others (``odd''), and every unordered pair $\{x,y\}$ occurs once with coefficient $\pm1$. The set of all $A$ has the total coefficient $m-1$: $m$ from the terms with $j=m$, and $-1$.
+
+\emph{Half steps.} If $x$ moves up through the site $k$ in two half steps, first $A_k$ is lost and then $B_k$ is gained. If $y$ moves up through $k$, first $A_k$ is gained and then $B_k$ is lost. So the four corners of a square of side $\half$ in the $(x,y)$ plane are $Z$, $Z\cup p$, $Z\cup p'$, $Z\cup pp'$ with two different parties $p,p'$. In all four cases of parity, $Z$ and $Z\cup pp'$ are the odd corners. So
+\begin{equation}\label{square}S(\text{even})+S(\text{even})-S(\text{odd})-S(\text{odd})=I(p{:}p'|Z).\end{equation}
+\emph{Tilings.} $A_a\in R(x,y)$ means $a\in(x,y]$, and $B_b\in R(x,y)$ means $b\in[y,x)$, in the cyclic sense.
+
+(1) \emph{Pair $(A_a,A_c)$.} The $R(x,y)$ that contain $A_a$ and not $A_c$ are those with $x\in\{c,c+\half,\dots,a-\half\}$ and $y\in\{a,a+\half,\dots,c-\half\}$. This is a rectangle with an even number of points on each side, which starts at an even corner. Cut it into the squares $\{x,x+\half\}\times\{y,y+\half\}$ with integers $x,y$. By \eqref{square} the reduction is the sum of their CMI. The set of all $A$ does not separate the pair.
+
+(2) \emph{Pair $(B_b,B_d)$.} The same after an exchange of $A$ and $B$.
+
+(3) \emph{Pair $(A_a,B_b)$.} Let $g\in\{0,\dots,m-1\}$, $g\equiv b-a$. The $R(x,y)$ that contain $A_a$ and not $B_b$ form two triangles,
+\[x=a-\tfrac{1+p}2,\ y=b+\tfrac{1+p'}2,\ p+p'<2(m-g-1)\qquad\text{and}\qquad x=b-\tfrac p2,\ y=a+\tfrac{p'}2,\ p+p'<2g,\]
+with integers $p,p'\ge0$. On the lines $p+p'=T$, $T=2(m-g-1)$ and $T=2g$, the set is the set of all $A$. The squares $p\in\{2i,2i+1\}$, $p'\in\{2j,2j+1\}$ with $2i+2j\le T-2$ cover each triangle once, and they contain the set of all $A$ in total $T/2$ times, with sign $+$. The sum of the two numbers $T/2$ is $m-1$, which is the coefficient of this set in \eqref{rp2}. So the reduction is the sum of the CMI of all squares.
+
+In all cases every CMI contains the party in the role of $E$ in all four terms, and not the one in the role of $O$. With Corollary~\ref{obeys} this proves Theorem~\ref{T4}(b),(c). Figure~\ref{fig} shows an example.\qed
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.92,every node/.style={font=\scriptsize}]
+\begin{scope}
+\draw[gray] (-2.7,0)--(2.9,0);
+\foreach \x/\w/\h/\l in {-2/.45/.28/A,2/.5/.3/D} \draw[fill=red!18] plot[domain=-1:1,samples=30,variable=\s] ({\x+\w*\s},{-\h*(1-\s*\s)*(1-\s*\s)}) --cycle;
+\foreach \x/\w/\h in {-.3/.2/.42,.3/.2/.42} \draw[fill=blue!18] plot[domain=-1:1,samples=30,variable=\s] ({\x+\w*\s},{\h*(1-\s*\s)*(1-\s*\s)}) --cycle;
+\node at (-2,-.5) {$A$};\node at (2,-.52) {$D$};\node at (-.3,.62) {$B$};\node at (.3,.62) {$C$};\node at (-1.6,.75) {$E$};\node at (0,-.75) {$O$};
+\draw[<->] (-.3,-.2)--(.3,-.2) node[midway,below] {$r$};\draw[->] (2.3,-1.1)--(2.9,-1.1) node[right] {$y$};\draw[->] (2.3,-1.1)--(2.3,-.55) node[above] {$x$};
+\node at (0,-1.75) {(a)};
+\end{scope}
+\begin{scope}[shift={(4.6,-1.1)},scale=.62]
+% pair (A_1,B_2), m=4, g=1: triangles T=4 and T=2
+\foreach \i/\j in {0/0,1/0,0/1} \fill[blue!12] ({2*\i},{2*\j}) rectangle ({2*\i+1},{2*\j+1});
+\foreach \i/\j in {0/0,1/0,0/1} \draw[blue!60] ({2*\i},{2*\j}) rectangle ({2*\i+1},{2*\j+1});
+\foreach \p in {0,...,4} {\pgfmathtruncatemacro{\e}{4-\p}\foreach \q in {0,...,\e} {\pgfmathtruncatemacro{\k}{mod(\p+\q,2)}\ifnum\k=0 \fill (\p,\q) circle (.1);\else \draw[fill=white] (\p,\q) circle (.1);\fi}}
+\draw[red,dashed] (-.3,4.3)--(4.3,-.3);\node[red] at (3.1,2.2) {all $A$};
+\draw[->] (0,-.55)--(1.3,-.55) node[right] {$p$};\draw[->] (-.55,0)--(-.55,1.3) node[above] {$p'$};
+\node at (2,-1.6) {(b)};
+\end{scope}
+\begin{scope}[shift={(9.4,-.9)}]
+\draw (0,0) rectangle (1.3,1.3);
+\foreach \x/\y in {0/0,1.3/1.3} \draw[fill=white] (\x,\y) circle (.065);
+\foreach \x/\y in {1.3/0,0/1.3} \fill (\x,\y) circle (.065);
+\node[left] at (0,0) {$Z$};\node[right] at (1.3,1.3) {$Z\cup pp'$};\node[right] at (1.3,0) {$Z\cup p$};\node[left] at (0,1.3) {$Z\cup p'$};
+\node at (.65,-.98) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The arrangement behind Theorem~\ref{T2}, for $\QE$: lenses of kind $f$ (blue) in a cluster of size $r$, lenses of kind $g$ (red) at a fixed distance. The thickness is exaggerated. (b) One of the two triangles for a pair $(A_a,B_b)$ in the projective-plane inequality, here with $T=4$. Full points are terms with sign $+$, open points terms with sign $-$. The squares cover every point below the dashed line once; on this line the set is that of all $A$. (c) The corners of a square, up to the position of $Z$; their signed sum is $I(p{:}p'|Z)$.}\label{fig}
+\end{figure}
+
+\subsection{The five-party table}
+In \cite[Table~1]{HC} number 5 is the toric inequality $(3,3)$, number 4 the cyclic inequality with $m=5$, which is the toric one $(5,1)$, and number 7 the projective-plane inequality with $m=3$, up to relabelling and purification. So the rows 4 and 7 of Table~\ref{tab} and the violation of number 5 follow from Theorem~\ref{T4}. Number 8 is $\QS$, whose null reduction for $(E,O)$ is $\QE$ \cite[eq.~(3.19)]{GHH}, so it is violated by \eqref{exactQ} and Theorem~\ref{T1}. For number 6 the appendix lists all $15$ null reductions as sums of CMI, and Corollary~\ref{obeys} applies. The appendix also contains the decompositions for the other pairs of numbers 5 and 8.
+
+\section{Proof of Theorem \ref{T5}}\label{curved}
+(a) First let $l_1,l_2,l_3>0$. $\Wt$ is superbalanced, and its null reduction is $W$. Apply Theorem~\ref{T2} to $\Wt$ with
+\[a_A=a_D=1,\quad a_0=0,\quad b_0=-\frac1{l_3},\quad b_C=\frac1{l_1}+\frac1{l_3},\quad b_B=\frac1{l_2}+\frac1{l_3},\]
+and $v_*=0$. Then $b_X=\frac1{l_1},\frac1{l_2},-\frac1{l_3},L$ for $(x_B,x_C)=(1,0),(0,1),(1,1),(0,0)$. The term $I(B{:}C|E)$ vanishes at $\eta=0$, since $V_X=0$ there. The cross pairs have $q=0$. So
+\[4G_NW=\tfrac14\delta^4\,\Theta_n\ln(1/r)\bigl[l_1b_{10}^2+l_2b_{01}^2+l_3b_{11}^2-b_{00}^2+o(1)\bigr]=\tfrac14\delta^4\,\Theta_n\ln(1/r)\,[L-L^2+o(1)]<0\]
+for $L>1$, small $r$, then small $\delta$, then $\eta<c\,\delta^2$. If one of $l_1,l_2,l_3$ is zero, replace it by a small positive number such that $L>1$. By Proposition~\ref{ssa} this can only increase $W$ for small $\delta$.
+
+(b) By \eqref{cmi}
+\[4G_NW=\frac{\delta^2C_n}2\bigl[l_0\,c_{BC}(\eta)+(l_1+l_2+l_3-1)\,c_{AD}(\eta)\bigr]+\delta^4e+O(\delta^6+\eta\,\delta^4),\]
+and $l_1+l_2+l_3\ge9/L>9$. If $A$ or $D$ has no lens, $W=l_0I(B{:}C|E)\ge0$ by Proposition~\ref{ssa}. If $c_{AD}(0)>0$ or $l_0c_{BC}(0)>0$, the term of order $\delta^2$ wins. Otherwise $A$ and $D$ are both only of kind $g$, or both only of kind $f$; the second case is the same with $\UU$ and $\VV$ exchanged. Then
+\[e=l_0\,e'+\tfrac14\int w\,G_AG_D\bigl[l_1|\sg_{10}|^2+l_2|\sg_{01}|^2+l_3|\sg_{11}|^2-|\sg_{00}|^2\bigr],\]
+where $e'\ge0$ belongs to $I(B{:}C|E)$ and $\sg_{ij}=\sg[U_X]$ at $x_B=i$, $x_C=j$. As $U_X=U_*+(1-x_B)F_B+(1-x_C)F_C$ contains no product of the two variables, and $\sg$ is linear,
+\begin{equation}\label{linear}\sg_{00}=\sg_{10}+\sg_{01}-\sg_{11},\qquad|\sg_{00}|^2\le L\,\bigl(l_1|\sg_{10}|^2+l_2|\sg_{01}|^2+l_3|\sg_{11}|^2\bigr),\end{equation}
+by the Cauchy--Schwarz inequality. So $e\ge\frac{1-L}4\int wG_AG_D\,(l_1|\sg_{10}|^2+l_2|\sg_{01}|^2+l_3|\sg_{11}|^2)$. As in the proof of Proposition~\ref{ssa},
+\[4G_N\,(W-W_0)\ge\eta\,\delta^2\,C_n(l_1+l_2+l_3-1)\br{g_A}{g_D}-C\eta\,\delta^4\ge0,\]
+where $W_0$ is the value at $\eta=0$. If one of $\sg_{10},\sg_{01},\sg_{11}$ is not identically zero, then $e>0$ and $W_0>0$ for small $\delta$. If all are zero, then all four functions $U_X$ vanish, the terms with $A,D$ are exactly zero at $\eta=0$, and $W_0$ is $l_0$ times the value of $I(B{:}C|E)$ at $\eta=0$, which is not negative by the proof of Proposition~\ref{ssa}. This proves (b). For $L=1$ the same argument gives $e\ge0$, hence $W\ge0$ for $\delta<\delta_1$ and $C'\delta^4\le\eta\le1$; for smaller $\eta$ we make no statement.
+
+(c) For $X\subset\{A,B,C,D\}$ let
+\[\chi(X)=x_Ax_D(1-x_B)(1-x_C)+x_Ax_B+x_Ax_C+x_Dx_B+x_Dx_C .\]
+It is $0$ on sets with at most one element, $1$ on pairs except $BC$, where it is $0$, $2$ on triples and $4$ on $ABCD$. So $\chi$ is increasing and all its second differences are $\ge0$. Put $S(X)=10|X|$ and $S(E\cup X)=100+10|X|-\chi(X)$, and define the other entropies by purity. This vector satisfies all instances of SSA and MMI for the six parties $A,\dots,E,O$; the program \texttt{entropy\_vector.py} goes through all of them with integers. On it $I(A{:}D|E)=1$, the other four CMI in \eqref{W} are zero, and $I(A{:}D)=I(B{:}C)=0$. So $W=\Wt=-1$ for all $l_0,\dots,l_3$. The function $H_1$ of \cite[eq.~(4.20)]{BF} has the same property. For the static validity with $l_0,l_1,l_2\ge1$ write
+\[\begin{split}\Wt=\QS&+(l_1-1)\bigl[I(A{:}D|BE)-I(A{:}D)\bigr]+(l_2-1)\bigl[I(A{:}D|CE)-I(A{:}D)\bigr]\\&+l_3\bigl[I(A{:}D|BCE)-I(A{:}D)\bigr]+(l_0-1)\bigl[I(B{:}C|E)-I(B{:}C)\bigr].\end{split}\]
+$\QS\ge0$ is number 8 in \cite[Table~1]{HC}, one of the inequalities of \cite{BNOSSW}, and the brackets are not negative by MMI. $W\ge\Wt$ by subadditivity.
+
+(d) Each $I(P{:}R|K)$ contributes $2$ to $N(P,R)$ and $0$ to $N$ of every other pair. So in $W$ only $N(A,D)=2(l_1+l_2+l_3-1)$ and $N(B,C)=2l_0$ are not zero, and the two terms in \eqref{Wt} remove them. The rest is \eqref{exactQ}.\qed
+
+In the family $W$ the inequalities that all lens families obey at small displacement are, up to the case $L=1$, those with $\frac1{l_1}+\frac1{l_2}+\frac1{l_3}<1$. The boundary of this set of coefficients is curved. We do \emph{not} conclude that the set of HRT entropy vectors is not polyhedral. For this one would have to know that these inequalities hold for all regions. For the entropies of classical random variables Mat\'u\v{s} \cite{Ma} proved that the closure of the set of entropy vectors is not polyhedral, from four variables on.
+
+\section{Six parties: a count on a partial list}\label{six}
+The public repository \cite{Rep} contains a list of six-party inequalities, up to relabelling and purification. By its own description this list is \emph{partial}. In the version of 15 December 2026 (commit \texttt{695490ac}) it has $88\,161$ rows; one is subadditivity, and the other $88\,160$ are superbalanced. We applied the criterion of Theorem~\ref{T2} to them with two lenses of each kind, equal weights and free $a_0,b_0$, for all pairs $(E,O)$ and all choices of the four parties. For $32\,533$ of the $88\,160$ listed inequalities the criterion is satisfied, so they are violated by lens families in every $D\ge4$. For the other $55\,627$ we claim nothing: that this test finds no violation does not decide whether there is one. The number describes this partial list and not the six-party cone.
+
+Two separate programs give the same rows. One minimizes over $a_0,b_0$ in closed form with integers; the other finds for each row an explicit vector $-a_X^2b_X^2$ with integer entries on which the row is negative and all cross pairs vanish.
+
+\section{Checks}\label{num}
+None of the following is part of a proof. The program \texttt{analysis\_checks.py} tests the formulas of Sections~\ref{one} and \ref{proofs} in double precision: the kernel, the area \eqref{area}, $\Theta_n$ against quadrature for $D=4,\dots,8$, the transform \eqref{pos} for $D=4,\dots,8$, and the integral \eqref{J}. For two sources at a distance $r$ and two at $y=\pm1$ the growth of $J$ between $r=10^{-3}$ and $10^{-4}$, per unit of $\ln(1/r)$, is $2.9024$, $9.9069$, $41.186$ for $D=4,5,6$, against $c_n^2\Theta_n=2.9026$, $9.9077$, $41.190$. For unit point sources at $y_A=-1-\sqrt2$, $y_B=1-\sqrt2$, $y_D=\sqrt2-1$, $y_C=1+\sqrt2$ on a line, where the geodesics $BC$ and $AD$ cross at a right angle, direct integration of \eqref{J} and the form \eqref{J2} give
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule $D$&4&5&6\\\midrule
+$J$, direct integral&$9.357\pot{-5}$&$8.8189\pot{-6}$&$5.8162\pot{-7}$\\
+$J$, form \eqref{J2}&$9.362\pot{-5}$&$8.8189\pot{-6}$&$5.8162\pot{-7}$\\\bottomrule\end{tabular}\end{center}
+\emph{Extremal surfaces in $D=5$ without expansion.} The program \texttt{nonlinear\_d5.py} solves the full equations for the ten surfaces in $\QE$ with finite elements, for lenses that are concentric rings: the functions are $h\,(1-(|y|-\rho)^2/h^2)^4$ for $||y|-\rho|<h$, with $(\rho,h)=(0.16,0.06)$, $(0.34,0.08)$, $(1.2,0.35)$, $(2.2,0.5)$. In the layout ``pairs'' these are $B,C,A,D$, in the layout ``alternating'' $B,A,C,D$. On a mesh with $46\,240$ unknowns and at $\eta=0$ one finds
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+&\multicolumn{3}{c}{$4G_N\QE/\delta^4$ for the full surfaces}&\multicolumn{2}{c}{$-c_4$ from \eqref{c4}}\\
+layout&$\delta=0.1$&$\delta=0.2$&$\delta=0.3$&same mesh&exact kernel\\\midrule
+pairs&$-2.2904\pot{-7}$&$-2.2900\pot{-7}$&$-2.2893\pot{-7}$&$-2.2905\pot{-7}$&$-2.2971\pot{-7}$\\
+alternating&$-6.957\pot{-8}$&$-6.551\pot{-8}$&$-5.878\pot{-8}$&$-7.093\pot{-8}$&$-7.099\pot{-8}$\\\bottomrule\end{tabular}\end{center}
+For spacelike lenses in the alternating layout, with $\delta=0.2$ and $\eta=2.03\pot{-7}$, the result is $4G_N\QE=-7.64\pot{-11}$. The surfaces confirm the sign and the coefficient of the term of order $\delta^4$ in $D=5$. These values have no rigorous error bounds. 
+For $D=4$ the full surfaces were computed in \cite{C} by three solvers.
+
+\section{Discussion and open questions}\label{open}
+\emph{What the results say.} In $D\ge4$ infinitely many of the known static inequalities are not valid for HRT entropies, already in the vacuum. In the five-party list two of the five inequalities beyond SSA and MMI fail. Lens families do not decide the other three, and we know no violation of them. For these inequalities the first-order evidence of \cite{GHH} and Corollary~\ref{obeys} point in the same direction, but both concern special regions. Bao and Ferko \cite[Theorem~4.4]{BF} derive a consequence of the cyclic inequalities, which they assume for covariant entropies on a light cone, and Grimaldi \cite{G} derives consequences of the same family at large $N$. Theorem~\ref{T4}(b) finds no obstruction to these assumptions by thin lenses; it is not a proof of them.
+
+\emph{Why some inequalities are protected.} The conditional mutual information $I(A{:}D|X)$ is the square of the shear that the displacement of $X$ produces, with positive weights. An inequality is in danger if it needs this quadratic form to be subadditive, as $\QE$ does, and it is safe if it only needs the form to be positive (sums of CMI) or if the Cauchy--Schwarz inequality \eqref{linear} is enough ($L<1$).
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Do the inequalities 4, 6, 7, the cyclic and the projective-plane inequalities hold for all HRT entropies in $D\ge4$? A proof or a violation for one of them, for example for the cyclic five-party inequality, would show whether anything beyond SSA and MMI remains. This is a part of the problems PC-38 and PC-986 of \cite{PC}.
+\item Does $W\ge0$ hold for all HRT entropies for some $l_0,\dots,l_3$ with $L<1$? If so, for which ones?
+\item What decides a null reduction that is not a sum of CMI and does not satisfy the criterion of Theorem~\ref{T2}? For five parties there is no such case. For six parties we have not settled this.
+\item Is there a bound $\delta_1$ that is uniform in the shape of the lenses, for example for clusters that shrink together with $\delta$?
+\item Is $c_4$ positive in $D\ge5$ for four small lenses whose geodesics do not meet, but pass close to each other? How large can the violation become for lenses of ordinary size in $D\ge5$?
+\item For $D\ge5$, do the maximin form and the extremal form agree for these regions with a common cutoff?
+\end{enumerate}
+
+\appendix
+\section{The null reductions of numbers 5, 6 and 8}
+The inequalities are, with the labels of \cite[Table~1]{HC},
+\begin{align*}
+5:\ &ABC+ABD+ABE+ACD+ACE+ADE+BCE+BDE+CDE\\&\ge AB+AC+AD+BE+CE+DE+BCD+ABCE+ABDE+ACDE,\\
+6:\ &3ABC+3ABD+ABE+ACD+3ACE+ADE+BCD+BCE+BDE+CDE\\&\ge2AB+2AC+AD+AE+BC+2BD+2CE+DE+2ABCD+2ABCE+ABDE+ACDE,\\
+8:\ &AD+BC+ABE+ACE+ADE+BDE+CDE\\&\ge A+B+C+D+AE+DE+BCE+ABDE+ACDE,
+\end{align*}
+where $ABC$ stands for $S(ABC)$. Table~\ref{app} gives the null reduction for each pair of parties. The entry $P{:}R|K$ in the row of the pair $XY$ means $I(P{:}R|K\cup X)$. An entry $\QE(P,R;P',R')$ means $\QE$ with $E\to X$, $\{A,D\}\to\{P,R\}$, $\{B,C\}\to\{P',R'\}$.
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{@{}llll@{}}\toprule pair&number 5&number 6&number 8\\\midrule
+$AB$&$\QE(C,D;E,O)$&$C{:}O|E,\ D{:}E|C,\ E{:}O|C,\ E{:}O|D$&$C{:}D|E,\ C{:}D|EO,\ C{:}E|O,\ D{:}O$\\
+$AC$&$\QE(B,D;E,O)$&$B{:}O|D,\ D{:}E|B,\ D{:}O|B,\ D{:}O|E$&$B{:}D|E,\ B{:}D|EO,\ B{:}E|O,\ D{:}O$\\
+$AD$&$\QE(B,C;E,O)$&$B{:}E|C,\ C{:}E|B,\ C{:}O|B,\ C{:}O|E,\ E{:}O|C$&$B{:}C,\ B{:}C|E,\ B{:}O|C,\ C{:}O|BE,\ E{:}O|B$\\
+$AE$&$B{:}O|C,\ C{:}O|D,\ D{:}O|B$&$B{:}D|C,\ B{:}O|C,\ B{:}O|D,\ C{:}D|B,\ D{:}O|B$&$B{:}C|O,\ D{:}O$\\
+$AO$&$B{:}E|C,\ C{:}E|D,\ D{:}E|B$&$B{:}C|E,\ B{:}E|C,\ B{:}E|D,\ 2C{:}D|B,\ D{:}E|C$&$B{:}D|E,\ C{:}D|E,\ D{:}E$\\
+$BC$&$A{:}D|E,\ D{:}E|O,\ D{:}O|A$&$A{:}O|D,\ D{:}E|A,\ D{:}E|O,\ D{:}O|A,\ E{:}O|D$&$A{:}D|E,\ A{:}D|O,\ A{:}E,\ D{:}E|A,\ E{:}O|AD$\\
+$BD$&$A{:}C|E,\ C{:}E|O,\ C{:}O|A$&$A{:}E|C,\ C{:}E|A,\ C{:}E|O,\ C{:}O|A$&$A{:}C,\ A{:}C|O,\ A{:}O|CE,\ C{:}E|A$\\
+$BE$&$\QE(A,O;C,D)$&$A{:}D|C,\ 2A{:}O|D,\ C{:}D|A,\ C{:}D|O,\ C{:}O|A$&$A{:}C|O,\ C{:}D,\ C{:}O|D$\\
+$BO$&$\QE(A,E;C,D)$&$A{:}C|D,\ A{:}E|C,\ A{:}E|D,\ C{:}D|A,\ C{:}E|A$&$A{:}D|E,\ C{:}E$\\
+$CD$&$A{:}B|E,\ B{:}E|O,\ B{:}O|A$&$A{:}E|B,\ 2A{:}O|E,\ B{:}E|A,\ B{:}E|O,\ B{:}O|A$&$A{:}B,\ A{:}B|O,\ A{:}O|BE,\ B{:}E|A$\\
+$CE$&$\QE(A,O;B,D)$&$A{:}D|B,\ B{:}D|A,\ B{:}D|O,\ B{:}O|A$&$A{:}B|O,\ B{:}D,\ B{:}O|D$\\
+$CO$&$\QE(A,E;B,D)$&$A{:}B|E,\ A{:}D|B,\ A{:}D|E,\ B{:}D|A,\ B{:}E|A$&$A{:}D|E,\ B{:}E$\\
+$DE$&$\QE(A,O;B,C)$&$A{:}B|O,\ A{:}C|B,\ A{:}O|B,\ B{:}C|A,\ B{:}C|O$&$A{:}O,\ B{:}C|O$\\
+$DO$&$\QE(A,E;B,C)$&$A{:}C|B,\ A{:}C|E,\ A{:}E|B,\ B{:}C|A$&$A{:}B,\ A{:}C|E,\ A{:}E|B$\\
+$EO$&$A{:}B|D,\ A{:}C|B,\ A{:}D|C$&$A{:}B|C,\ A{:}B|D,\ A{:}D|C,\ B{:}C|A$&$\QE(A,D;B,C)$\\
+\bottomrule\end{tabular}
+\caption{Null reductions of numbers 5, 6 and 8 for all $15$ pairs.}\label{app}\end{table}
+
+\section*{Programs}
+The programs are in the folder \texttt{programs} of the repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-hrt-inequality-map}.\end{center}
+\begin{sloppypar}\noindent\texttt{five\_parties\_certificate.py} expands the decompositions behind Table~\ref{tab}, and \texttt{five\_parties\_lp.py} decides each null reduction again by linear programming with an exact check of both answers. \texttt{families\_explicit.py} compares the explicit sums of Section~\ref{families} with the definitions, for toric and cyclic inequalities up to $m=13$ and projective ones up to $m=9$; \texttt{families\_lp.py} does the same for smaller $m$ by linear programming from a separate coding of the families. \texttt{entropy\_vector.py} contains the finite checks for Theorem~\ref{T5}. \texttt{six\_parties\_criterion.py} and \texttt{six\_parties\_vectors.py} are the two programs of Section~\ref{six}; they need the public list, which is not copied. \texttt{analysis\_checks.py} and \texttt{nonlinear\_d5.py} belong to Section~\ref{num}. Each program ends with one line \texttt{RESULT}. The two programs of each pair share no code, except that \texttt{families\_lp.py} uses the linear programming routine of \texttt{five\_parties\_lp.py}.\end{sloppypar}
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BF} N.~Bao, C.~Ferko, Beyond strong subadditivity: holographic entropy inequalities along renormalization group flows, arXiv:2608.25287.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{C} A.~Canli, Holographic entropies of regions near a null plane violate a static entropy inequality, preprint, version 1.1 (2026), \url{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.
+\bibitem{CD} B.~Czech, X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, arXiv:1905.03787.
+\bibitem{CFWX} B.~Czech, Y.~Feng, X.~Wu, M.~Xie, Holographic entropy inequalities pass the majorization test, SciPost Phys.\ 21 (2026) 048, arXiv:2601.09989.
+\bibitem{CLY} B.~Czech, Y.~Liu, B.~Yu, Two infinite families of facets of the holographic entropy cone, SciPost Phys.\ 17 (2024) 084, arXiv:2401.13029.
+\bibitem{CSWZ} B.~Czech, S.~Shuai, Y.~Wang, D.~Zhang, Holographic entropy inequalities and the topology of entanglement wedge nesting, Phys.\ Rev.\ D 109 (2024) L101903, arXiv:2309.15145.
+\bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, Elliptic partial differential equations of second order, Springer.
+\bibitem{G} G.~Grimaldi, Constraining large $N$ CFTs from holographic entanglement, arXiv:2611.41674.
+\bibitem{GH} G.~Grimaldi, M.~Headrick, Holographic entropy inequalities \& typical states, arXiv:2610.33905.
+\bibitem{GHH} G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, A new characterization of the holographic entropy cone, SciPost Phys.\ 20 (2026) 122, arXiv:2508.21823.
+\bibitem{GHHS} G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, P.~Shteyner, Combinatorial properties of holographic entropy inequalities, arXiv:2601.09987.
+\bibitem{HHM} P.~Hayden, M.~Headrick, A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, arXiv:1107.2940.
+\bibitem{HC} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, Phys.\ Rev.\ D 100 (2019) 026004, arXiv:1903.09148.
+\bibitem{HL} V.~E.~Hubeny, Y.~Liu, Tripartite form universality in holographic entropy inequalities, arXiv:2609.22504.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani, T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, arXiv:0705.0016.
+\bibitem{Ma} F.~Mat\'u\v{s}, Infinitely many information inequalities, Proc.\ IEEE Int.\ Symp.\ Information Theory (2007) 41--44.
+\bibitem{MS} A.~Mishra, A.~Senthilkumar, Covariant holographic entropy inequalities for vacuum rotating wormholes in 2+1 dimensions, draft and notes in the public repository \url{https://github.com/anshM123/MAJOR} (15 November to 2 December 2026).
+\bibitem{PC} Physics Commons, public collection of open problems (OpenRSI), problems PC-38, ``Five-region holographic entropy inequalities for time-dependent bulks'', and PC-986, ``Equality of the static and covariant holographic entropy cones'', \url{https://openrsi.foundation/openrsi-physics/}, read in December 2026.
+\bibitem{Rep} Holographic-Entropy-Cone, public repository with lists of inequalities, \url{https://github.com/SergioHC95/Holographic-Entropy-Cone}, commit \texttt{695490ac} of 15 December 2026.
+\bibitem{RT} S.~Ryu, T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, arXiv:hep-th/0603001.
+\bibitem{W} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, arXiv:1211.3494.
+\end{thebibliography}
+\end{document}

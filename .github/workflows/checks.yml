@@ -1,0 +1,63 @@
+name: Checks
+# Every step fails unless the program ends with the line "RESULT ALL CHECKS PASSED".
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+    working-directory: programs
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet numpy scipy
+      - name: Five parties, both programs
+        run: |
+          ./run_and_check.sh python3 five_parties_certificate.py
+          ./run_and_check.sh python3 five_parties_lp.py
+      - name: Infinite families, both programs
+        run: |
+          ./run_and_check.sh python3 families_explicit.py
+          ./run_and_check.sh python3 families_lp.py
+      - name: The vectors of Theorem 5
+        run: ./run_and_check.sh python3 entropy_vector.py
+  six-parties:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet numpy
+      - name: Download the public list and compare its hash
+        run: |
+          curl -sSfL -o facets.json "https://raw.githubusercontent.com/SergioHC95/Holographic-Entropy-Cone/695490ac7799b6e1affe47dc0d9da7b81e8890e8/data/n%3D6/facets.json"
+          echo "6a8b6f73930ad3791318da0a553f3765920842320f930e1c9bca5317acced9c6  facets.json" | sha256sum --check
+      - run: ./run_and_check.sh python3 six_parties_criterion.py facets.json
+      - run: ./run_and_check.sh python3 six_parties_vectors.py facets.json
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet numpy scipy
+      - run: ./run_and_check.sh python3 analysis_checks.py
+      - name: Extremal surfaces in five bulk dimensions
+        run: |
+          ./run_and_check.sh python3 nonlinear_d5.py 144 40
+          ./run_and_check.sh python3 nonlinear_d5.py 288 80

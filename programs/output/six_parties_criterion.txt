@@ -1,0 +1,5 @@
+file is the one used in the paper: True
+rows 88161 | superbalanced 88160
+cases q(x_P x_Q) > 0 (none is allowed for a superbalanced valid inequality): 0 | in the row that is not superbalanced (subadditivity): 10
+rows violated by the criterion: 32533 | sha256 of the list of row numbers: 58bad7b73def81f5
+RESULT ALL CHECKS PASSED
