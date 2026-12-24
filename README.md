@@ -22,7 +22,7 @@ E is one side of an almost flat edge, O the other side. The other parties are th
 
 - **Criterion (Theorem 2).** A simple algebraic condition on an inequality is sufficient for a violation in every D >= 4.
 - **Why the second group is obeyed.** Every null reduction of these inequalities is a sum of conditional mutual informations. The paper proves strong subadditivity directly for the lens regions, and it proves that the entropies of separate thin lenses are exactly additive at leading order.
-- **One more family (Theorem 5).** With l1, l2, l3 and l0 as coefficients, l1 I(A:D|BE) + l2 I(A:D|CE) + l3 I(A:D|BCE) + l0 I(B:C|E) >= I(A:D|E) is obeyed by every lens family at small displacement if 1/l1 + 1/l2 + 1/l3 < 1, and violated by some family if the sum is larger than 1. It does not follow from strong subadditivity and monogamy; for l0, l1, l2 >= 1 it holds in static states.
+- **One more family (Theorem 5).** With l1, l2, l3 and l0 as coefficients, l1 I(A:D|BE) + l2 I(A:D|CE) + l3 I(A:D|BCE) + l0 I(B:C|E) >= I(A:D|E) is obeyed by every lens family at small displacement if 1/l1 + 1/l2 + 1/l3 <= 1, and violated by some family if the sum is larger than 1. It does not follow from strong subadditivity and monogamy; for l0, l1, l2 >= 1 it holds in static states.
 - So it is not true that every static inequality beyond strong subadditivity and monogamy is violated near a null plane.
 - **Six parties, a count on a partial list.** The public list in [SergioHC95/Holographic-Entropy-Cone](https://github.com/SergioHC95/Holographic-Entropy-Cone) (commit 695490ac), which is partial by its own description, has 88,160 superbalanced inequalities. For 32,533 of them the criterion gives a violation. For the others nothing is claimed.
 

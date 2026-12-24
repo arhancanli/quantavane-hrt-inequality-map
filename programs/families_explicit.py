@@ -1,7 +1,7 @@
 """Theorem 4, first program.  Sets, integers only, no linear programming, no code shared with families_lp.py.
 (a) toric family, definition (4) of arXiv:2309.15145: with six non-empty parties the null reduction for (A_1,B_1) is Q_E, m, n = 3, 5, ..., 13;
-(b) cyclic family (m,1): the explicit sums of conditional mutual informations of Section 6.2, all pairs, m = 3, 5, ..., 13;
-(c) projective family, definition (6) there: the explicit tilings of Section 6.3, all pairs, m = 2, ..., 9.  Usage: python3 families_explicit.py"""
+(b) cyclic family (m,1): the explicit sums of conditional mutual informations of Section 7.2, all pairs, m = 3, 5, ..., 13;
+(c) projective family, definition (6) there: the explicit tilings of Section 7.3, all pairs, m = 2, ..., 9.  Usage: python3 families_explicit.py"""
 import itertools
 from collections import Counter
 def clean(c): return {k: v for k, v in c.items() if v}

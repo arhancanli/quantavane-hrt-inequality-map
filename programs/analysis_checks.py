@@ -1,6 +1,6 @@
 """Floating point checks of the formulas of Sections 3 and 4, n = D-2 = 2, 3, 4 and more.  They are not part of a proof.
 (1) kernel K: L K = 0 and total mass one; (2) area density; (3) closed form of Theta_n against quadrature; (4) slope in ln(1/r) of the integral J for two close sources;
-(5) the Fourier transform of Section 4.2; (6) J for the symmetric interlaced position: direct integral against the form (4.5).  Usage: python3 analysis_checks.py"""
+(5) the Fourier transform of Section 4.2; (6) J for the symmetric interlaced position: direct integral against the form (25).  Usage: python3 analysis_checks.py"""
 import numpy as np
 from math import gamma, pi, log, sqrt
 from scipy.special import kv
@@ -46,5 +46,5 @@ def geo(n, sg):                                             # int f(Q) h(Q') dmu
 a = 1 + sqrt(2)
 for n in (2, 3, 4):
     d = J(n, -a, 1 / a, -1 / a, a, -9., 9., 240, 300 if n == 2 else 80, 60); g = (n * (n + 1)) ** 2 * cn(n) ** 4 * geo(n, 0.) / (a + 1 / a) ** (4 * n); oth = [geo(n, v) for v in (.5, .8)]; ok &= abs(d / g - 1) < 1e-3 and g > 0 and min(oth) > 0
-    print("(6) D = %d: J at the symmetric interlaced position: direct %.5e, form (4.5) %.5e; other crossing angles positive: %s" % (n + 2, d, g, min(oth) > 0))
+    print("(6) D = %d: J at the symmetric interlaced position: direct %.5e, form (25) %.5e; other crossing angles positive: %s" % (n + 2, d, g, min(oth) > 0))
 print("RESULT ALL CHECKS PASSED" if ok else "RESULT FAILED")

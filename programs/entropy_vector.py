@@ -1,5 +1,5 @@
 """Theorem 5.  Exact.  (1) The vector of part (c), and the function H1, (4.20) of arXiv:2608.25287: all instances of strong subadditivity and monogamy
-for six pure parties, and the value W = -1.  (2) The algebra of part (a): W = L - L^2 on the vector of the cluster limit.  (3) W~ is superbalanced, W is not.
+for six pure parties, and the value W = -1.  (2) The algebra of part (a): W = L - L^2 on the vector of the cluster limit.  (3) W' is superbalanced, W is not.
 Usage: python3 entropy_vector.py"""
 import itertools, random
 from fractions import Fraction as F
@@ -33,4 +33,4 @@ def terms(l1, l2, l3, mu, completed):
     return t
 sb = lambda t: all(sum(c for I, c in t.items() if (x in I) != (y in I)) == 0 for x, y in itertools.combinations(P, 2))
 c = [sb(terms(4, 4, 4, 1, True)), sb(terms(1, 1, 0, 1, True)), not sb(terms(4, 4, 4, 1, False)), not sb(terms(1, 1, 0, 1, False))]; ok &= all(c)
-print("W~ superbalanced for (4,4,4,1) and (1,1,0,1), W and Q_E not:", c); print("RESULT ALL CHECKS PASSED" if ok else "RESULT FAILED")
+print("W' superbalanced for (4,4,4,1) and (1,1,0,1), W and Q_E not:", c); print("RESULT ALL CHECKS PASSED" if ok else "RESULT FAILED")

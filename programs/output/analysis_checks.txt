@@ -1,0 +1,18 @@
+(1), (2) kernel and area density: True, identity error 7e-16, |remainder|/m^3 <= 0.063
+(3) D = 4: Theta = 7.16197, quadrature 7.16197
+(3) D = 5: Theta = 24.44620, quadrature 24.44620
+(3) D = 6: Theta = 62.69248, quadrature 62.69248
+(3) D = 7: Theta = 145.90250, quadrature 145.90250
+(3) D = 8: Theta = 327.42362, quadrature 327.42362
+(4) D = 4: slope of J in ln(1/r) 2.9024, predicted c_n^2 Theta_n = 2.9026
+(4) D = 5: slope of J in ln(1/r) 9.9069, predicted c_n^2 Theta_n = 9.9077
+(4) D = 6: slope of J in ln(1/r) 41.1862, predicted c_n^2 Theta_n = 41.1904
+(5) D = 4: Fourier transform, k = 0.5, 2, 4: largest relative difference 3e-05
+(5) D = 5: Fourier transform, k = 0.5, 2, 4: largest relative difference 4e-06
+(5) D = 6: Fourier transform, k = 0.5, 2, 4: largest relative difference 3e-07
+(5) D = 7: Fourier transform, k = 0.5, 2, 4: largest relative difference 2e-08
+(5) D = 8: Fourier transform, k = 0.5, 2, 4: largest relative difference 2e-09
+(6) D = 4: J at the symmetric interlaced position: direct 9.35740e-05, form (25) 9.36229e-05; other crossing angles positive: True
+(6) D = 5: J at the symmetric interlaced position: direct 8.81886e-06, form (25) 8.81888e-06; other crossing angles positive: True
+(6) D = 6: J at the symmetric interlaced position: direct 5.81617e-07, form (25) 5.81617e-07; other crossing angles positive: True
+RESULT ALL CHECKS PASSED
