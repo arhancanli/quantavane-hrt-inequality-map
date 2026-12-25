@@ -1,6 +1,6 @@
 # Which static entropy inequalities fail for holographic entropies near a null plane?
 
-**Arhan Canli** (Quantavane). Preprint, version 1.3, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.4, 26 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi). These entropies obey strong subadditivity, monogamy of mutual information and infinitely many further linear inequalities. For time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). A [first paper](https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation) showed that one of the further inequalities fails for HRT entropies in the vacuum of AdS4. This paper asks which ones fail by the same mechanism, and in which dimensions.
 
@@ -31,7 +31,7 @@ E is one side of an almost flat edge, O the other side. The other parties are th
 
 - **Theorem 21.** Take a static inequality and an arrangement of regions at one time. Suppose that (a) each region that occurs, or its complement, is star-shaped about every point of some open set, (b) the coefficients cancel at every edge and, germ by germ, at every point where edges meet, (c) the inequality is strict there. Then there is a bound s_0 > 0 such that the inequality stays strict for every displacement of the edges in time with slope s <= s_0; its margin drops by at most C s^2. The displacement may oscillate at any scale and may have kinks where edges meet.
 - **Corollary 22.** (a), (b) and (c) hold for the cyclic inequalities and an odd number of wedges of a disc with any angles. No symmetry is needed. That the extremal surfaces exist and behave at the edges as usual is proved; "entropy" is the least area among surfaces with this behaviour.
-- **What is not shown.** There is no number for s_0. For all slopes below 1 the question is open for five and more wedges, also for equal ones, and nothing is said about nearly light-like edges. The proof does not see which inequality is used, so the theorem is no evidence for the cyclic inequalities in general.
+- **What is not shown.** There is no number for s_0. For all slopes below 1 the question is open for five and more wedges, also for equal ones, and nothing is said about nearly light-like edges. For wedges of a disc whose circle stays at t = 0, of which no (m-1)/2 neighbours have more than 180 degrees together, a [later paper](https://github.com/arhancanli/quantavane-hrt-five-wedges) (version 3.0) shows that one bound on the slope serves all angles, and gives a conditional proof for all slopes below 1; the hypotheses of that proof are not proved for general times. The proof does not see which inequality is used, so the theorem is no evidence for the cyclic inequalities in general.
 
 ## Equal wedges of a disc (Section 13, since version 1.2)
 The arrangement is due to G. Grimaldi ([arXiv:2611.41674](https://arxiv.org/abs/2611.41674), Section 3) and to N. Bao and C. Ferko ([arXiv:2608.25287](https://arxiv.org/abs/2608.25287), Section 4.2): a disc is cut into an odd number of equal wedges, and the outside of the disc is the purifier. Both papers assume the cyclic inequality for it. Version 1.1 of this paper described the case of five wedges without naming them; this was an omission.
@@ -85,6 +85,16 @@ Python 3.9 or newer with `numpy` and `scipy`. Each program prints one line `RESU
     cd programs && ./run_and_check.sh python3 five_parties_certificate.py
 
 The theorems on the infinite families, on the wedges, on slices of small slope and the analysis have written proofs that use no program. Theorem 5 uses one finite check, that a vector obeys strong subadditivity and monogamy. The five-party table is a finite exact check, and its entries are also printed in the appendix of the paper.
+
+## Correction in version 1.4 (26 December 2026)
+In Section 13, versions 1.2 and 1.3 printed two numerical values of 4G Q that were too small:
+
+| case | printed | corrected (floating point, no error bounds) |
+|---|---|---|
+| slice t = 0, nine wedges, from differences of areas | 1.659 | 1.660 |
+| slice with slope 0.9, five wedges, from differences of areas | 1.75, with an uncertainty of about 0.03 | 1.771 |
+
+The reason was a cutoff at the corners of the regions that was too large in a second program. The table in Section 13 has other values, from another method; it is right and unchanged. No theorem and no proof uses these numbers. The other changes are references to a later paper, a hypothesis that the summary of the polygon paper in Section 13 had left out, and a remark on a last digit. The numbers of sections, theorems, equations and tables are unchanged, and so are the programs.
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
